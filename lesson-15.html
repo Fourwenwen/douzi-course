@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 优秀交易者的状态</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="cur" href="lesson-15.html">L15 交易者状态</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L14 已讲 · <b>L15 交易者状态（本课）</b> · L16 小资金做大 · L17 大亏应对 · L18 买与卖 · L19 因果倒置 · L20 预期差 · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第十五课：优秀投资/交易者的状态——大多数时候，什么也不干</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L15 ｜ 模块四 认知·心智 ｜ 源自原视频《一个优秀的投资，交易者的状态是什么》（9:18，<a href="https://www.bilibili.com/video/BV13CA7zZEr5">BV13CA7zZEr5</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-11-29</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>优秀交易者大多数时候的状态是"什么也不干"。</b>巴菲特的日常是读书、打电话聊天、冥想——不是盯盘。只在两种时刻看一眼：<b>预期内的买/卖点可能出现时、超预期事件发生时</b>。其余时间盯盘＝缓解焦虑＝受情绪影响。</p>
+    <p style="margin:6px 0 0">这课纠正一个普遍幻觉：以为"盯盘越久＝越努力＝越赚钱"。真相相反——<b>盯盘时长和认知提升无关，和情绪消耗正相关</b>。全职交易的意义很小，要兼顾生活。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l15-tree-tree-title l15-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l15-tree-tree-title">L15 交易者状态知识树</title>
+    <desc id="l15-tree-tree-desc">优秀交易者状态的完整层级：什么也不干、两个合法看盘理由、盯盘=焦虑、时长≠认知、制度化不看，含三条关联。</desc>
+    <defs>
+      <marker id="l15-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 164 333 C 232 333 232 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 404 201 C 482 201 482 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 597 C 478 597 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 474 201 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l15-tree-arr)"/>
+    <path d="M 396 333 C 466 333 466 590 396 590" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l15-tree-arr)"/>
+    <path d="M 396 465 C 466 465 466 604 396 604" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l15-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">什么也不干</text>
+    <rect x="560" y="52" width="116" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">读书/聊天/冥想</text>
+    <rect x="560" y="96" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">不动是常态</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">默认状态</text>
+    <rect x="560" y="140" width="156" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">预期内买/卖点可能出现</text>
+    <rect x="560" y="184" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">超预期事件发生</text>
+    <rect x="560" y="228" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">其余不看</text>
+    <rect x="300" y="184" width="104" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">两个合法理由</text>
+    <rect x="560" y="272" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">缓解焦虑</text>
+    <rect x="560" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">受情绪影响</text>
+    <rect x="560" y="360" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">T+1当天不用看</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">盯盘真相</text>
+    <rect x="560" y="404" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">认知靠复盘</text>
+    <rect x="560" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">全职意义小</text>
+    <rect x="560" y="492" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">兼顾生活</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">时长≠认知</text>
+    <rect x="560" y="536" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">条件单/计划单</text>
+    <rect x="560" y="580" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">收盘复盘替代</text>
+    <rect x="560" y="624" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">超预期清单触发</text>
+    <rect x="300" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">制度化不看</text>
+    <rect x="24" y="303" width="140" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L15 交易者状态</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">大多数时候什么也不干</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="400" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="400" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="392" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 只有两个合法理由才打破默认不动</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 盯盘是情绪消耗，用制度不看替代</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 认知靠复盘不靠时长，复盘替代盯盘</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>优秀的状态：大多数时候什么也不干</h2>
+  <p>豆子开场举巴菲特：<b>一个优秀的投资/交易/投机者，大多数时候的状态是——读书、打电话聊天、冥想，什么也不干。</b>早上去公司上班（做研究/决策），而不是守在行情前。</p>
+  <p>为什么"什么也不干"是优秀？因为<b>动作只在有依据时才发生</b>。没有依据的时间，正确动作就是"不动"。盯盘不产生依据，只产生情绪。把"不动"当成默认状态，把"动"当成例外，才是成熟（L13）的外在表现。</p>
+  <p><b>我的类比</b>：优秀守门员大多数时候站着不动，只在球射门的瞬间扑救；一直乱扑的守门员反而漏球。<b>不动是常态，扑救是例外</b>——交易同理。</p>
+
+  <h2><span class="tag p1">二</span>投资与投机本质一样：买入之后，我还用看吗？</h2>
+  <p>豆子把价值投资和投机拉平：<b>"所谓的投资、投机本质上是一样的。"</b>价值投资的人买入之后，<b>"我还用看吗？"</b>——不用。因为买入的依据是长期因果，短期波动不改变它，看盘没有信息增量。</p>
+  <p>投机也一样：买入后，只要<b>预期内的卖点没到、超预期事件没发生</b>，就不需要看。看的唯一理由是"有事情需要我决策"，而不是"我想知道现在涨跌"。</p>
+  <div class="formula">看的两个合法理由（其余都不看）：
+① <b>预期内的买/卖点可能出现</b> → 看一眼，准备执行
+② <b>超预期事件发生</b> → 看一眼，重新评估（L06 大亏/大赚空仓的触发）
+其余时间看盘 = 无信息增量 = 纯情绪消耗</div>
+
+  <h2><span class="tag p2">三</span>盯盘的真相：缓解焦虑，受情绪影响</h2>
+  <p>豆子点破盯盘的心理本质：<b>"盯盘，缓解自己的焦虑。"</b>你盯盘不是因为需要信息，而是因为<b>不看着就难受</b>——这是情绪驱动，不是认知驱动。"那么就代表你其实是在受你的情绪影响。"</p>
+  <p>他用 A 股制度做反证：<b>A 股是 T+1，当天买了不能卖</b>——"你当天是不是就不用看了？想都不用想。"既然当天无法动作，看盘就毫无决策价值，只剩焦虑。这证明盯盘≠必要。</p>
+  <p><b>我的衔接</b>：这正是 L10"不要考验人性"的延伸——盯盘就是把自己 repeatedly 暴露在诱惑前（相当于把零食摆桌上）。优秀者用"不看"来<b>不给自己情绪波动的机会</b>，和 L10 的"不买零食进家"同构。</p>
+
+  <h2><span class="tag p2">四</span>盯盘时长 ≠ 认知提升；全职交易意义很小</h2>
+  <p>豆子反问：<b>"哪怕我在一个学习状态，是比时间学的长了吗？"</b>——认知提升靠的是可归因的复盘与思考（L08），不是盯盘时长。盯盘十小时不等于学习十小时。</p>
+  <p>所以他结论：<b>"对于大多数的人和模式来说，全职交易的意义是很小的。"</b>要兼顾生活。把交易当全职、整天盯盘，既不提升认知，又放大情绪消耗，还牺牲生活——三输。</p>
+  <p><b>我的解读：这和 L14 目标三档呼应。</b>①玩/学认知和②理财都不需要全职盯盘；只有③（极高超额、需天赋）才可能要求大量时间，而那档本就万众无一。对大多数人，"兼顾生活＋少量高质量决策"才是正解。</p>
+
+  <h2><span class="tag p2">五</span>落地：把"什么也不干"变成制度</h2>
+  <p>把本课变成可执行规则（接 L06/L10）：</p>
+  <ol>
+    <li><b>默认不看</b>：开盘不打开行情软件；只在两个合法理由出现时看。</li>
+    <li><b>条件单/计划单替代盯盘</b>：把买/卖点写成条件单或计划，到价提醒才看（L10 准备阶段）。</li>
+    <li><b>T+1 当天不看</b>：当天无法动作，看了纯焦虑。</li>
+    <li><b>复盘代替盯盘</b>：收盘后做一次可归因复盘（L08），比盘中盯十小时有用。</li>
+    <li><b>超预期事件清单</b>：提前写好"什么算超预期"（L06），触发才看，其余不动。</li>
+  </ol>
+
+  <h2><span class="tag p4">六</span>可视化件：该不该看盘判定器</h2>
+  <p class="small">选一个场景，看"该不该看盘"。</p>
+  <div class="demo">
+    <h4>该不该看盘判定器</h4>
+    <div class="btns" id="btns">
+      <button data-k="a">开盘了，手痒想看看</button>
+      <button data-k="b">预期内买点可能到了</button>
+      <button data-k="c">突发利空（超预期）</button>
+      <button data-k="d">今天刚买入（T+1）</button>
+      <button data-k="e">收盘后</button>
+    </div>
+    <div class="out" id="out">👆 点一个场景，这里显示该不该看、为什么。</div>
+  </div>
+  <script>
+    var V={
+      a:'<b>不看。</b>无合法理由，看盘＝缓解焦虑＝受情绪影响。默认状态是"什么也不干"。',
+      b:'<b>看。</b>合法理由①：预期内买/卖点可能出现，看一眼准备执行（计划单/条件单）。',
+      c:'<b>看。</b>合法理由②：超预期事件发生，重新评估，触发 L06 大亏/大赚空仓预案。',
+      d:'<b>不看。</b>T+1 当天无法卖出，看盘无决策价值，纯焦虑。想都不用想。',
+      e:'<b>做复盘，不是盯盘。</b>收盘后一次可归因复盘（L08），比盘中盯十小时提升认知更多。'
+    };
+    var b=document.querySelectorAll('#btns button');
+    b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');document.getElementById('out').innerHTML=V[x.getAttribute('data-k')];});});
+  </script>
+
+  <h2><span class="tag p4">七</span>真实案例：盯盘与不盯盘的对照</h2>
+  <p class="small">公开人物/事件（约数）。</p>
+  <div class="card"><b>巴菲特：读书/打电话/冥想，不盯盘</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：巴菲特日常大量阅读、少量决策，买入后长期持有不看短期波动；伯克希尔换手率极低。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：优秀者大多数时候"什么也不干"；动作只在有依据时发生。</p></div>
+  <div class="card"><b>日内盯盘者：情绪消耗与过度交易</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：多数日内散户盯盘越久交易越频繁，随手单越多（L10），收益反而更差；实盘大赛数据亦显示高频者胜率低（L22）。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：盯盘＝缓解焦虑＝受情绪影响；时长≠认知。</p></div>
+  <div class="card"><b>A股 T+1：当天买入无需看盘</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：A股 T+1 制度下当日买入不能卖出，盯盘无决策价值。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：用制度反证"盯盘≠必要"，把"不看"变成默认。</p></div>
+
+  <h2><span class="tag p3">八</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L15 · 卡 1：优秀交易者大多数时候在干什么？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>什么也不干</b>（读书/聊天/冥想）。动作只在两个合法理由出现时发生：预期内买/卖点可能出现、超预期事件发生。→ 追问：我今天看盘有合法理由吗？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L15 · 卡 2：盯盘的本质是什么？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>缓解焦虑、受情绪影响</b>，不是获取信息。T+1 当天买了不能卖，看盘无决策价值＝纯焦虑。→ 追问：我不看盘会难受吗？难受说明是情绪驱动。</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L15 · 卡 3：盯盘十小时＝学习十小时吗？<span class="hint">点击翻面</span></div>
+    <div class="back">不等于。认知提升靠可归因复盘（L08），不靠盯盘时长。全职交易意义很小，要兼顾生活。→ 追问：我把盯盘时间换成复盘，认知会更快吗？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我昨天看盘多少次？每次有合法理由吗？没有的占比多少？</li>
+      <li>如果一周不看盘，我的模式会漏掉什么？（写出来＝那才是你真正需要看的）</li>
+      <li>我能接受"大多数时候什么也不干"吗？不能的话，我在焦虑什么？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">九</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L15」，重点考你："看的两个合法理由？"、"为什么盯盘≠学习？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：朋友全职炒股，每天盯盘 6 小时，交易频繁但收益平平，且焦虑失眠。用本课给他建议。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">建议：① 默认不看，只设两个合法触发；② 用条件单/计划单替代盯盘；③ T+1 当天不看；④ 把盯盘时间换成收盘复盘；⑤ 兼顾生活，全职意义小。评分点：识别盯盘=情绪消耗、给出制度化"不看"、复盘替代、目标档位匹配（L14）。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写下你的"看盘规则"（默认不看＋两个合法触发＋T+1 不看＋复盘时间），并承诺执行一周后对比焦虑与交易次数。</p>
+  </div>
+
+  <h2><span class="tag p3">十</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>看盘审计</b>：记录一天看盘次数与每次理由，算"无合法理由"占比。</li>
+    <li><b>不看实验</b>：试一周"默认不看＋条件单"，对比焦虑水平与随手单次数。</li>
+    <li><b>复盘替代</b>：把每天盯盘时间压缩，换成 20 分钟可归因复盘，记录认知收获。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 优秀交易者大多数时候的状态？
+    <details><summary>答案</summary><div class="ans">什么也不干（读书/聊天/冥想）；动作只在有依据时发生。</div></details></div>
+  <div class="q">Q2. 看的两个合法理由？
+    <details><summary>答案</summary><div class="ans">预期内买/卖点可能出现；超预期事件发生。其余不看。</div></details></div>
+  <div class="q">Q3. 盯盘的本质？
+    <details><summary>答案</summary><div class="ans">缓解焦虑、受情绪影响，非获取信息。</div></details></div>
+  <div class="q">Q4. 为什么 T+1 当天不用看？
+    <details><summary>答案</summary><div class="ans">当天不能卖，看盘无决策价值，纯焦虑。</div></details></div>
+  <div class="q">Q5. 投资与投机的共同点？
+    <details><summary>答案</summary><div class="ans">本质一样：买入后只要预期内卖点没到、超预期没发生，就不需要看。</div></details></div>
+  <div class="q">Q6. 盯盘时长与认知的关系？
+    <details><summary>答案</summary><div class="ans">无关；认知靠可归因复盘，不靠盯盘时长。</div></details></div>
+  <div class="q">Q7. 全职交易的意义？
+    <details><summary>答案</summary><div class="ans">对大多数人和模式很小；要兼顾生活。</div></details></div>
+  <div class="q">Q8. 如何把"不看"制度化？
+    <details><summary>答案</summary><div class="ans">默认不看＋条件单/计划单＋T+1 不看＋收盘复盘＋超预期清单触发才看。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>优秀状态＝大多数时候什么也不干。</li>
+    <li>不动是常态，动作是例外。</li>
+    <li>看的两个理由：预期内买卖点/超预期事件。</li>
+    <li>盯盘＝缓解焦虑＝受情绪影响。</li>
+    <li>T+1 当天不看，想都不用想。</li>
+    <li>盯盘时长≠认知提升。</li>
+    <li>全职交易意义小，兼顾生活。</li>
+    <li>复盘代替盯盘。</li>
+    <li>不看＝不给自己情绪波动的机会（L10）。</li>
+    <li>守门员 analogy：站着不动，只在射门时扑救。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L16）：小资金如何做大——资金量跃升</b>（<a href="https://www.bilibili.com/video/BV14Ek5BREZm">BV14Ek5BREZm</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。案例为公开人物/事件约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
