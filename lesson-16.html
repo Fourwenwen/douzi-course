@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 小资金如何做大</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="cur" href="lesson-16.html">L16 小资金做大</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo label{font-size:13px;display:block;margin:6px 0}
+  .demo input[type=range]{width:220px;vertical-align:middle}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L15 已讲 · <b>L16 小资金做大（本课）</b> · L17 大亏应对 · L18 买与卖 · L19 因果倒置 · L20 预期差 · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第十六课：小资金如何做大——资金量跃升的台阶逻辑</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L16 ｜ 模块四 认知·心智 ｜ 源自原视频《交易如何小资金做大，如何进行资金量的跃升？（个人理解）》（6:44，<a href="https://www.bilibili.com/video/BV14Ek5BREZm">BV14Ek5BREZm</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-06</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>资金量跃升不是平滑曲线，而是"平上平上平上"的台阶——平台期守住、跃升期抓住、没机会时降风险。</b>降低风险就等于提高收益；跃升发生在抓住大资金底的那个买点（首板）。</p>
+    <p style="margin:6px 0 0">这课回答"小资金怎么做大"：不是靠每天赚一点复利，而是靠<b>少数几次台阶式跃升</b>＋其余时间不亏。比赛里"大涨的人太多"，但能持续跃升的极少——差别就在平台期守不守得住。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l16-tree-tree-title l16-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l16-tree-tree-title">L16 小资金做大知识树</title>
+    <desc id="l16-tree-tree-desc">资金量跃升的完整层级：台阶形状、降风险=提收益、跃升触发、倾向与便宜、三段管理，含三条关联。</desc>
+    <defs>
+      <marker id="l16-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 164 333 C 232 333 232 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 412 201 C 486 201 486 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 412 201 C 486 201 486 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 412 201 C 486 201 486 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 597 C 478 597 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 412 201 C 482 201 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l16-tree-arr)"/>
+    <path d="M 396 333 C 466 333 466 590 396 590" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l16-tree-arr)"/>
+    <path d="M 396 465 C 466 465 466 604 396 604" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l16-tree-arr)"/>
+    <rect x="560" y="8" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">平上平上平上</text>
+    <rect x="560" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">非平滑曲线</text>
+    <rect x="560" y="96" width="136" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">超额集中在少数窗口</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">台阶形状</text>
+    <rect x="560" y="140" width="148" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">平台期回撤是乘数减项</text>
+    <rect x="560" y="184" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">空仓/轻仓压减项</text>
+    <rect x="560" y="228" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">减小回撤放大终值</text>
+    <rect x="300" y="184" width="112" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">降风险=提收益</text>
+    <rect x="560" y="272" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">首板/启动点</text>
+    <rect x="560" y="316" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">抓住大资金的底</text>
+    <rect x="560" y="360" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">收获=市场认可时</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">跃升触发</text>
+    <rect x="560" y="404" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">你总有倾向</text>
+    <rect x="560" y="448" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">便宜还有更便宜</text>
+    <rect x="560" y="492" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">左侧代价用仓位管</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">倾向与便宜</text>
+    <rect x="560" y="536" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">平台期控回撤</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">跃升期敢抓</text>
+    <rect x="560" y="624" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">跃升后空仓锁定</text>
+    <rect x="300" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">三段管理</text>
+    <rect x="24" y="303" width="140" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L16 小资金做大</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">台阶式跃升</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="408" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="408" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="392" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 降风险通过压平台期回撤放大台阶终值</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 跃升触发点决定三段管理的抓与锁</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 倾向的左侧代价靠平台期仓位管理吸收</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>跃升的形状：台阶式，不是平滑曲线</h2>
+  <p>豆子画图对比两种曲线：一种是<b>平直向上</b>（每天赚一点的幻觉），一种是<b>台阶式</b>——"平上平上平上平"：长时间平台（甚至小回撤），然后一次跃升，再平台，再跃升。</p>
+  <p>真实的资金量跃升是后者。因为<b>超额收益不连续</b>：它集中在少数赚钱效应窗口（L02/L07），窗口之外是平台或回撤。指望"每天稳定赚 1%"是平滑曲线的幻觉，实际不存在。</p>
+  <div class="formula">台阶模型：
+终值 = 本金 × ∏(1+跃升期涨幅) × ∏(1−平台期回撤)
+关键不是跃升期涨多少，而是<b>平台期回撤多小</b>
+例：3 次跃升各 +50%，平台期各 −5% → 1.5³×0.95³ ≈ 2.9 倍
+若平台期各 −20% → 1.5³×0.8³ ≈ 1.7 倍（跃升相同，终值差近一半）</div>
+  <p><b>我的解读：这把 L01 的"活下来"和 L13 的"跨周期"接成了增长公式。</b>跃升靠模式（L03），守住靠纪律（L06）与空仓（L15）。小资金做大的瓶颈通常不是"抓不到跃升"，而是"平台期亏太多把跃升吃掉"。</p>
+
+  <h2><span class="tag p1">二</span>降低风险＝提高收益</h2>
+  <p>豆子的核心等式：<b>"降低风险就等于提高收益。"</b>乍看反直觉（风险和收益不是正相关吗？），但在台阶模型里成立：平台期的回撤是乘数里的减项，<b>减小回撤直接放大终值</b>，不需要提高跃升涨幅。</p>
+  <p>所以"没抓到大资金的底"时，高手的选择是<b>轻仓甚至空仓</b>——"不然就做下（回撤）对吧"。空仓不是放弃收益，是<b>把平台期回撤压到接近 0</b>，从而让下一次跃升的乘数完整保留。</p>
+  <p><b>我的衔接</b>：这正是 L06 大亏/大赚空仓、L15"什么也不干"的增长版解释——它们不只是"防守"，而是<b>增长公式里的主动变量</b>。降风险＝提高收益，在复利乘数里是数学事实。</p>
+
+  <h2><span class="tag p2">三</span>跃升的触发：抓住大资金的底（首板/买点）</h2>
+  <p>跃升发生在哪？豆子指图：<b>"跃升在他的那个首板（买点）"</b>——即抓住大资金进场的那个底部买点。结合 L03 老龙反抽板：首板就是赚钱效应启动的信号，抓住它=抓住一次台阶。</p>
+  <p>收获时点则是<b>"市场认可你的倾向的时候"</b>：你先认可（左侧布局）、市场还没认可；等市场认可（资金进来抬轿），你收获。所以跃升=左侧认知差＋右侧资金确认（L04 预期差/认知梯度）。</p>
+  <p><b>注意</b>：行情不一定表现为单边上涨，"表现形式很多，比如当时我讲的龙头反抽板"——台阶的"上"可以是反抽板、可以是主升、可以是修复，形式不拘，本质是抓住赚钱效应启动点。</p>
+
+  <h2><span class="tag p2">四</span>倾向与便宜：你总有倾向，便宜还有更便宜</h2>
+  <p>两个清醒剂：① <b>"你总是有倾向的"</b>——做不到零倾向平均投，你的持仓必然偏向某类赚钱效应，所以要清楚自己的倾向是什么（L14 目标）；② <b>"便宜也可以有更便宜"</b>（长线价值）——左侧布局要承受"买了还跌"，这是倾向的代价，用仓位/分批管理（L01）。</p>
+  <p><b>我的解读</b>：这两点解释了为什么平台期会有回撤——你的倾向在市场认可前是"逆风"的。接受平台期小回撤（有倾向的代价），但用仓位控制不让它变成大回撤（L01），才能等到跃升。</p>
+
+  <h2><span class="tag p2">五</span>为什么大涨的人多、持续跃升的少</h2>
+  <p>豆子办了很多届比赛，观察：<b>"大涨的人太多了"</b>——但能持续跃升的极少。因为一次大涨可能只是赶上窗口（运气/贝塔），而<b>持续跃升要求平台期守得住</b>。多数人在平台期把利润回吐（追高/扛单/重仓），台阶变过山车。</p>
+  <p><b>我的衔接</b>：这正是 L05 幸存者偏差＋L13 跨周期检验的比赛版：单届大涨≠模式成熟；看多届、看平台期回撤，才分得清运气与能力。</p>
+
+  <h2><span class="tag p2">六</span>落地：跃升三段管理法</h2>
+  <ol>
+    <li><b>平台期</b>：轻仓/空仓＋小止损，把回撤压到 ≤5%（乘数减项最小化）。</li>
+    <li><b>跃升期</b>：识别赚钱效应启动点（首板/买点，L03/L04），敢于上仓位抓住台阶。</li>
+    <li><b>跃升后</b>：大赚空仓（L06），锁定台阶，回到平台期，等下一次。</li>
+  </ol>
+  <div class="card note"><b>小资金做大的真相</b><p style="margin:6px 0 0">不是"每天赚一点"，而是"<b>少数几次台阶＋其余时间不亏</b>"。把精力放在"平台期少亏"和"跃升期敢抓"两件事上，而不是追求平滑曲线。</p></div>
+
+  <h2><span class="tag p4">七</span>可视化件：跃升曲线模拟器</h2>
+  <p class="small">调平台期回撤与跃升涨幅，看终值差异（3 次台阶）。</p>
+  <div class="demo">
+    <h4>跃升曲线模拟器</h4>
+    <label>每次跃升涨幅 <input type="range" id="up" min="20" max="100" value="50"> <b id="upv">50%</b></label>
+    <label>平台期回撤 <input type="range" id="dd" min="0" max="30" value="5"> <b id="ddv">5%</b></label>
+    <div class="out" id="out"></div>
+  </div>
+  <script>
+    function calc(){
+      var u=+document.getElementById('up').value/100, d=+document.getElementById('dd').value/100;
+      document.getElementById('upv').textContent=Math.round(u*100)+'%';
+      document.getElementById('ddv').textContent=Math.round(d*100)+'%';
+      var v=Math.pow(1+u,3)*Math.pow(1-d,3);
+      var v0=Math.pow(1+u,3);
+      document.getElementById('out').innerHTML='3 次台阶后终值 ≈ <b>'+v.toFixed(2)+' 倍</b>（若平台期零回撤则 '+v0.toFixed(2)+' 倍）。<br>平台期回撤 '+Math.round(d*100)+'% 吃掉了 <b>'+((1-v/v0)*100).toFixed(0)+'%</b> 的潜在终值——<b>降低风险＝提高收益</b>。';
+    }
+    ['up','dd'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+    calc();
+  </script>
+
+  <h2><span class="tag p4">八</span>真实案例：台阶与过山车</h2>
+  <p class="small">公开事件/人物（约数）。</p>
+  <div class="card"><b>老龙反抽板：一次台阶的启动点</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：924 后老龙反抽首板是赚钱效应启动点，抓住者获得一次台阶式跃升；随后平台期（双降）空仓守住。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：跃升发生在首板/买点；跃升后空仓锁定台阶。</p></div>
+  <div class="card"><b>比赛大涨者：平台期回吐的过山车</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：实盘大赛单届大涨者众多，但多届持续盈利者极少；多数在后续平台期回吐利润。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：单届大涨≠能力；平台期守得住才是持续跃升（L13 跨周期）。</p></div>
+  <div class="card"><b>巴菲特：台阶式长期复利</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：伯克希尔长期年化约 20%，但年份间波动大（有平台/回撤年），靠少数大年跃升＋其余年不巨亏。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：台阶模型＋平台期控回撤＝长期复利。</p></div>
+
+  <h2><span class="tag p3">九</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L16 · 卡 1：资金量跃升的真实形状？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>台阶式"平上平上"</b>：平台期＋跃升期交替，不是平滑曲线。超额收益集中在少数窗口。→ 追问：我在追求平滑曲线还是台阶？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L16 · 卡 2：为什么"降低风险＝提高收益"？<span class="hint">点击翻面</span></div>
+    <div class="back">台阶模型里平台期回撤是乘数减项，减小回撤直接放大终值，无需提高跃升涨幅。空仓/轻仓＝把减项压到 0。→ 追问：我的平台期回撤是多少？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L16 · 卡 3：为什么大涨的人多、持续跃升的少？<span class="hint">点击翻面</span></div>
+    <div class="back">一次大涨可能只是赶上窗口；持续跃升要求平台期守得住。多数人在平台期回吐（追高/扛单/重仓）。→ 追问：我上一次大涨后，平台期亏了多少？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我的资金曲线是台阶还是过山车？平台期最大回撤多少？</li>
+      <li>我最近一次"跃升"抓住的是什么买点？是模式内还是运气？</li>
+      <li>我能否接受"大部分时间不赚钱、少数时间跃升"？不能的话我在焦虑什么？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">十</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L16」，重点考你："台阶模型里降低风险为什么等于提高收益？"、"跃升发生在哪？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：朋友小资金 5 万，想"每天赚 1% 一年翻很多"，于是每天满仓频繁交易。用本课给他分析。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">平滑曲线是幻觉；真实是台阶。每天满仓频繁交易＝平台期回撤大＋随手单（L10），会把跃升吃掉。应：平台期轻仓/空仓控回撤，识别启动点敢抓跃升，跃升后空仓锁定。评分点：识别台阶vs平滑、降风险=提收益、三段管理、空仓锁定。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写下你的"跃升三段管理"规则（平台期回撤上限/跃升期识别信号/跃升后空仓条件），并统计自己历史曲线的平台期回撤。</p>
+  </div>
+
+  <h2><span class="tag p3">十一</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>曲线审计</b>：画出自己资金曲线，标出平台期与跃升期，算平台期最大回撤。</li>
+    <li><b>跃升溯源</b>：列出历史最大的 3 次盈利，标注是模式内启动点还是运气。</li>
+    <li><b>三段规则</b>：写平台期回撤上限/跃升识别信号/跃升后空仓条件。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 资金量跃升的真实形状？
+    <details><summary>答案</summary><div class="ans">台阶式"平上平上"，平台期＋跃升期交替，非平滑曲线。</div></details></div>
+  <div class="q">Q2. 降低风险为什么等于提高收益？
+    <details><summary>答案</summary><div class="ans">平台期回撤是复利乘数减项，减小回撤直接放大终值。</div></details></div>
+  <div class="q">Q3. 跃升发生在哪？
+    <details><summary>答案</summary><div class="ans">抓住大资金底的买点（首板/赚钱效应启动点）。</div></details></div>
+  <div class="q">Q4. 收获时点是什么？
+    <details><summary>答案</summary><div class="ans">市场认可你的倾向时（你先认可、市场后认可）。</div></details></div>
+  <div class="q">Q5. 没抓到大底时高手怎么做？
+    <details><summary>答案</summary><div class="ans">轻仓甚至空仓，把平台期回撤压到接近 0。</div></details></div>
+  <div class="q">Q6. "便宜还有更便宜"说明什么？
+    <details><summary>答案</summary><div class="ans">左侧布局有代价（买了还跌），用仓位/分批管理，接受平台期小回撤。</div></details></div>
+  <div class="q">Q7. 为什么大涨的人多、持续跃升的少？
+    <details><summary>答案</summary><div class="ans">单届大涨可能靠运气；持续跃升要求平台期守得住，多数人平台期回吐。</div></details></div>
+  <div class="q">Q8. 跃升三段管理？
+    <details><summary>答案</summary><div class="ans">平台期控回撤→跃升期敢抓启动点→跃升后空仓锁定。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>跃升＝台阶"平上平上"，非平滑。</li>
+    <li>降低风险＝提高收益（乘数减项）。</li>
+    <li>跃升在首板/启动点；收获在市场认可时。</li>
+    <li>没抓到大底→轻仓/空仓。</li>
+    <li>你总有倾向；便宜还有更便宜。</li>
+    <li>平台期守得住才是持续跃升。</li>
+    <li>大涨的人多，持续跃升的少。</li>
+    <li>三段：控回撤→敢抓→空仓锁定。</li>
+    <li>小资金做大＝少数台阶＋其余不亏。</li>
+    <li>行情形式多样，不单边上涨。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L17）：如何应对大幅亏损的股票</b>（<a href="https://www.bilibili.com/video/BV1jghAzwE71">BV1jghAzwE71</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。数值为教学模拟；案例为公开事件约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
