@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 身边统计学与幸存者偏差</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="" href="lesson-19.html">L19 因果倒置</a><a class="" href="lesson-20.html">L20 预期差散户</a><a class="cur" href="lesson-21.html">L21 幸存者偏差</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .demo input[type=range]{width:100%;accent-color:#f6ad55}
+  .demo .grid{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:8px 0}
+  .demo .cell{aspect-ratio:1;border-radius:2px;background:#4a5568}
+  .demo .cell.win{background:#48bb78}.demo .cell.lose{background:#fc8181}
+  .demo .cell.hidden{background:#2d3748;opacity:.25}
+  .demo .lab{font-size:12px;color:#a0aec0;margin:10px 0 2px}
+  .demo .stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+  .demo .stat b{color:#f6ad55;font-size:17px}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L20 已讲 · <b>L21 身边统计学与幸存者偏差（本课）</b> · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第二十一课：身边统计学与幸存者偏差——你看到的样本，都是被筛选过的</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L21 ｜ 模块四 认知·心智 ｜ 源自原视频《讲讲最近在雪球和群里看到的一个身边统计学误区》（3:24，<a href="https://www.bilibili.com/video/BV1dEuv6JEbd">BV1dEuv6JEbd</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-13</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>你在雪球、股吧、群里看到的"大家怎么看"，不是市场的真相，而是一份被三重筛选过的样本。</b>豆子用一条真实的雪球评论（牧原股份"散户太多→主力不拉→所以不涨"）拆出两个错误：<b>身边统计学</b>（拿身边小样本推总体）和<b>因果倒置</b>（把结果当原因）。</p>
+    <p style="margin:6px 0 0">这课是 L19（因果倒置）和 L20（低认知资金）的"数据版"：前两课讲你的认知怎么被持仓绑架，这课讲你的"数据"怎么被样本筛选绑架。学会问一句<b>"谁没说话？"</b>，你就躲开了市场上大多数的假共识。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l21-tree-tree-title l21-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l21-tree-tree-title">L21 身边统计学与幸存者偏差知识树</title>
+    <desc id="l21-tree-tree-desc">身边统计学误区的完整层级：误区现场、三重筛选、幸存者偏差、因果倒置、防骗姿势，含三条关联。</desc>
+    <defs>
+      <marker id="l21-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 164 333 C 232 333 232 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 201 C 478 201 478 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 164 333 C 232 333 232 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 597 C 478 597 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 194 C 466 194 466 333 396 333" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l21-tree-arr)"/>
+    <path d="M 396 465 C 466 465 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l21-tree-arr)"/>
+    <path d="M 396 597 C 466 597 466 208 396 208" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l21-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">雪球牧原论</text>
+    <rect x="560" y="52" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">散户多→主力不拉</text>
+    <rect x="560" y="96" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">结论:不涨</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">误区现场</text>
+    <rect x="560" y="140" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">自选:赚者爱发声</text>
+    <rect x="560" y="184" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">平台:人群各不同</text>
+    <rect x="560" y="228" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">存活:亏光者沉默</text>
+    <rect x="300" y="184" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">三重筛选</text>
+    <rect x="560" y="272" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">只看见活下来的</text>
+    <rect x="560" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">沃德轰炸机</text>
+    <rect x="560" y="360" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">冠军基金魔咒</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">幸存者偏差</text>
+    <rect x="560" y="404" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">户数多是结果</text>
+    <rect x="560" y="448" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">走强中散户被洗出</text>
+    <rect x="560" y="492" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">尾声接盘=派发</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">因果倒置</text>
+    <rect x="560" y="536" width="132" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">评论区=情绪非数据</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">问谁在沉默</text>
+    <rect x="560" y="624" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">证伪找反例</text>
+    <rect x="300" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">防骗姿势</text>
+    <rect x="24" y="303" width="140" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L21 身边统计学</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">样本都是被筛选过的</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="392" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="392" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="392" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 幸存者偏差是存活筛选的极端形式，同源：可见样本经过筛选</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 散户多→不涨是因果倒置：户数多是派发尾声的结果</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 防骗＝把沉默样本补回来，对抗三重筛选</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>现场：一条雪球评论里的三层错误</h2>
+  <p>视频开头，豆子讲了他前两天在雪球和群里看到的一个讨论。背景是<b>牧原股份</b>（生猪养殖龙头，视频画面停在它的港股页面 HK2714，34 港元上下，H/A 溢价率约 −26%，即 H 股比 A 股折价两成多）。有人给出了这样一套推理：</p>
+  <div class="formula">雪球评论的逻辑链：<br>牧原<b>散户太多</b> → 主力不肯拉（拉了就是给散户抬轿） → <b>所以它不会涨</b></div>
+  <p>这话听着特别顺，顺到很多人点头。但豆子说：<b>你反过来思考这个问题</b>——它至少错了三层：</p>
+  <table>
+    <tr><th>层</th><th>错误</th><th>一句话拆穿</th></tr>
+    <tr><td>样本层</td><td><b>身边统计学</b>：拿评论区/群里的发言当"散户结构"的数据</td><td>发言的人≠全体持有人，你看到的是被筛选过的样本</td></tr>
+    <tr><td>因果层</td><td><b>因果倒置</b>：把"散户多"当成"不涨"的原因</td><td>散户多是<b>结果</b>（派发尾声的标志），不是原因</td></tr>
+    <tr><td>结论层</td><td>用倒置的因果推出"不会涨"，再拿去指导操作</td><td>前提错了，结论再顺也是错的——L19 的"逻辑=辩护词"</td></tr>
+  </table>
+  <p>注意视频画面里那个细节：讨论者盯着的是<b>分时图和股吧评论</b>，而不是股东户数、筹码结构这些真正刻画"谁拿着票"的数据。<b>用身边统计学去讨论这个问题</b>，就是用错了数据源。下面两层一层层拆。</p>
+
+  <h2><span class="tag p2">二</span>身边统计学：你的样本经过了三重筛选</h2>
+  <p><b>身边统计学</b>：用自己身边的小样本（群友、评论区、同事、晒单截图）去推断整个市场。它的问题不是"样本小"这么简单，而是样本在到你眼前之前，已经被<b>三重筛选</b>扭曲过了：</p>
+  <ol>
+    <li><b>自选筛选：谁愿意说话？</b>赚钱的人晒单欲望强，亏钱的人沉默。发声率本身就和盈亏状态相关——样本不是随机抽的，是"自报家门"的。</li>
+    <li><b>平台筛选：谁在这里说话？</b>雪球用户偏价值投资叙事，股吧偏情绪宣泄，微信群偏熟人跟单。每个平台的"大家"都不是同一群人，更不是全体股东。</li>
+    <li><b>存活筛选：谁还在说话？</b>亏光离场的人不发帖，清盘的基金不发净值，被腰斩的策略不再更新。你看到的都是"活下来的"——这就是<b>幸存者偏差</b>。</li>
+  </ol>
+
+  <h3>算一笔账：评论区是怎么把 20% 赚钱率化妆成 69% 的</h3>
+  <p>假设一个 100 人的持股群体，真实情况是 <b>20 人赚钱、80 人亏钱</b>（这更符合"散户通常是亏钱的"这个事实）。再假设：赚钱的人 90% 会发帖，亏钱的人只有 10% 会发帖（多数默默扛单或割肉走人）。那么评论区里：</p>
+  <div class="formula">发帖的赚钱者 = 20 × 90% = <b>18 人</b><br>发帖的亏钱者 = 80 × 10% = <b>8 人</b><br>评论区赚钱率 = 18 ÷ (18+8) ≈ <b>69%</b>　vs　真实赚钱率 = <b>20%</b><br>→ 你看到的"大家"，赚钱比例被高估了 <b>3.5 倍</b></div>
+  <p>这就是"为什么群里好像人人都在赚钱，只有我在亏"的数学解释：<b>不是你真的最差，是亏钱的人根本没出现在你的样本里。</b>反过来，一片哀嚎的评论区也不代表大家都亏——赚钱的人往往闷声拿住，不吭声。下面的模拟器你可以亲手调这两个参数。</p>
+
+  <div class="demo">
+    <h4>交互 · 评论区偏差模拟器：你看到的"大家" vs 真实的大家</h4>
+    <div class="lab">真实赚钱比例：<b id="pv">20%</b>（100 人里多少人赚钱）</div>
+    <input type="range" id="p" min="5" max="50" value="20" step="5">
+    <div class="lab">亏钱者发声率：<b id="qv">10%</b>（赚钱者固定 90% 发声）</div>
+    <input type="range" id="q" min="0" max="60" value="10" step="5">
+    <div class="lab">① 真实全体（绿=赚，红=亏）</div>
+    <div class="grid" id="gAll"></div>
+    <div class="lab">② 评论区（亮=发帖了，暗=沉默；沉默的人你看不见）</div>
+    <div class="grid" id="gSee"></div>
+    <div class="stat">
+      <span>真实赚钱率 <b id="sReal">20%</b></span>
+      <span>评论区赚钱率 <b id="sSee">69%</b></span>
+      <span>高估倍数 <b id="sX">3.5×</b></span>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="btns" style="margin-top:10px"><button onclick="resample()">重新抽样一次</button><button onclick="preset(20,10)">默认：20%/10%</button><button onclick="preset(20,0)">极端：亏钱者全沉默</button><button onclick="preset(20,60)">亏钱者也爱哭诉</button></div>
+  </div>
+  <script>
+  (function(){
+    var people=[];
+    function build(){
+      var p=+document.getElementById('p').value;
+      people=[];for(var i=0;i<100;i++){people.push({win:i<p,speak:Math.random()<(i<p?0.9:+document.getElementById('q').value/100)});}
+      render();
+    }
+    function render(){
+      var p=+document.getElementById('p').value,q=+document.getElementById('q').value;
+      document.getElementById('pv').textContent=p+'%';
+      document.getElementById('qv').textContent=q+'%';
+      var gA=document.getElementById('gAll'),gS=document.getElementById('gSee');
+      gA.innerHTML='';gS.innerHTML='';
+      var sw=0,sl=0;
+      people.forEach(function(x){
+        var c=document.createElement('div');c.className='cell '+(x.win?'win':'lose');gA.appendChild(c);
+        var c2=document.createElement('div');
+        if(x.speak){c2.className='cell '+(x.win?'win':'lose');x.win?sw++:sl++;}
+        else{c2.className='cell hidden';}
+        gS.appendChild(c2);
+      });
+      var see=sw+sl>0?Math.round(sw/(sw+sl)*100):0;
+      document.getElementById('sReal').textContent=p+'%';
+      document.getElementById('sSee').textContent=(sw+sl>0?see+'%':'无人发声');
+      document.getElementById('sX').textContent=(p>0&&sw+sl>0?(see/p).toFixed(1)+'×':'—');
+      var msg='';
+      if(q===0){msg='亏钱者全部沉默：评论区 <b>100% 赚钱</b>。这就是"晒单群"的真相——不是人人赚，是亏的人不说话。';}
+      else if(see>p*2){msg='评论区赚钱率是真实的 <b>'+(see/p).toFixed(1)+' 倍</b>。拿评论区当数据，你会系统性高估赚钱容易度，进而高估自己的水平。';}
+      else if(see<p){msg='注意：亏钱者发声率够高时，评论区反而<b>低估</b>赚钱率——哀嚎的股吧也一样失真。偏差的方向取决于谁更爱说话。';}
+      else{msg='两边发声率接近时，评论区才接近真实。现实中赚钱者更爱晒，所以默认方向是<b>高估</b>。';}
+      document.getElementById('out').innerHTML=msg+'<br>记住那句保命提问：<b>谁没说话？沉默的样本是什么？</b>';
+    }
+    window.resample=build;
+    window.preset=function(p,q){document.getElementById('p').value=p;document.getElementById('q').value=q;build();};
+    document.getElementById('p').addEventListener('input',build);
+    document.getElementById('q').addEventListener('input',build);
+    build();
+  })();
+  </script>
+
+  <h3>幸存者偏差：最经典的一次发生在轰炸机上</h3>
+  <p>二战时盟军统计返航轰炸机的弹孔分布：机翼、机身弹孔密布，引擎处几乎没有。军方直觉：哪里弹孔多就加固哪里。统计学家<b>亚伯拉罕·沃德</b>指出恰恰相反——<b>要加固弹孔少的引擎</b>。因为样本只有"返航的飞机"：引擎中弹的飞机根本没能回来，它们不在你的统计里。弹孔少的地方，才是致命伤所在。</p>
+  <div class="card note">
+    <b>映射到股市</b>：你看到的"成功案例"全是返航飞机——晒单的、发帖的、还在更新净值的。被引擎一击致命的人（爆仓的、清盘的、默默销户的）不在样本里。所以：<b>成功学样本里最缺的信息，恰恰是致命伤在哪里。</b>这也是为什么 L09 强调学"失败案例"比学成功案例值钱——失败案例是被击落的那些飞机，它们告诉你引擎在哪。
+  </div>
+
+  <h2><span class="tag p3">三</span>因果倒置：散户多，是不涨的原因还是结果？</h2>
+  <p>现在拆第二层。雪球评论说"散户多→主力不拉→不涨"。豆子说：<b>很多人把因果倒置了，这是一个反的因果。</b>真实的因果链是什么？视频里给了两个关键事实：</p>
+  <ol>
+    <li><b>散户通常是亏钱的</b>——所以一只票走强的过程中，散户拿不住：套久的解套就卖、套浅的割肉、赚一点的落袋。结果是<b>走强途中散户数量反而下降</b>（股东户数减少，筹码向高认知资金集中）。</li>
+    <li><b>走强接近尾声之后是反过来的</b>——<b>更高认知的资金会慢慢退出去</b>（兑现利润），谁接？散户。于是尾声阶段股东户数回升、散户占比上升，然后行情结束。</li>
+  </ol>
+  <div class="formula">错误因果（雪球版）：散户多 → 主力不拉 → 不涨<br><br>真实因果（豆子版）：<br>　走强途中：散户拿不住卖出 → <b>户数下降</b> → 筹码集中 → 继续涨<br>　走强尾声：高认知资金兑现 → 散户接盘 → <b>户数上升</b> → 随后跌<br><br>∴ "散户多"是<b>派发尾声的结果/标志</b>，不是"不涨"的原因</div>
+  <p>把方向摆正之后，同一句"散户多"的含义完全变了：它不是"这票没主力关照"的证据，而是<b>"这票可能已经涨完、正在派发"的警报</b>。前者让你安心拿着等补涨，后者让你警惕离场——<b>同一个数据，因果方向错了，操作就全反了。</b></p>
+  <div class="card warn">
+    <b>和 L19、L20 接上</b>：L19 说持仓决定认知——拿着牧原的人需要"为什么不涨"的解释，"主力不拉"是最顺手的辩护词，因为它把责任推给了一个看不见的对手。L20 说认知最低的资金承担最大亏钱效应——尾声接盘的就是这批资金。这课的"散户多→不涨"论，恰好是<b>低认知资金在尾声阶段给自己编的合理化剧本</b>：三课讲的是同一件事的不同侧面。
+  </div>
+
+  <h2><span class="tag p4">四</span>防骗姿势：怎么不被身边统计学带沟里</h2>
+  <ol>
+    <li><b>评论区当情绪温度计，不当数据。</b>评论区的价值是感受情绪冷热（L20 的反向利用），不是统计持仓结构。想知道"谁拿着票"，看<b>股东户数</b>（季报披露，滞后但真实），看趋势不看绝对值。</li>
+    <li><b>永远问：谁没说话？</b>看到一片晒单，问"亏钱的人在哪"；看到一片哀嚎，问"赚钱的人为什么不吭声"。把沉默样本补回想象里，结论就稳了。</li>
+    <li><b>用证伪检验因果。</b>"散户多→不涨"？那去找散户少的票，都涨了吗？股东户数下降的票，后来都涨了吗？一个反例就能把"伪因果"打回原形——它顶多是相关，不是因果。</li>
+    <li><b>警惕"主力"这个万能背锅侠。</b>"主力不拉/主力洗盘/主力出货"是不可证伪的叙事：涨了跌了都能解释。L13 讲模式成熟要"因果清晰"——一个怎么都说得通的解释，等于没有解释。</li>
+  </ol>
+
+  <h2><span class="tag p1">五</span>真实案例</h2>
+  <div class="card">
+    <b>案例 1 · 沃德的轰炸机（1943，幸存者偏差的命名现场）</b>
+    <p style="margin:6px 0 0">哥伦比亚大学统计研究小组受军方委托分析返航轰炸机弹孔。军方要加固弹孔密集处，沃德力排众议：加固弹孔稀少的引擎与驾驶舱——因为那些部位中弹的飞机<b>没能进入样本</b>。后来装甲按沃德方案改进，损失率显著下降。<b>启示：样本的"缺席者"携带最关键信息。</b>你看不到爆仓者的帖子，正如军方看不到坠毁的飞机。</p>
+  </div>
+  <div class="card">
+    <b>案例 2 · 中远海控 2021：户数激增出现在山顶</b>
+    <p style="margin:6px 0 0">海运超级周期里，中远海控从 2020 年的 3 元一带涨到 2021 年 7 月的 25 元上方，一年近十倍。公开季报显示：<b>股价越高，股东户数越多</b>——主升段筹码集中、户数下降，而股价冲顶阶段散户蜂拥开户接盘，户数激增。随后运价见顶，股价长期回落，尾声涌入的散户全程坐电梯。<b>启示：户数上升不是"人气旺要涨"，常在尾声＝派发标志。</b>这正是视频里"走强接近尾声之后是反过来的"的真实写照。</p>
+  </div>
+  <div class="card">
+    <b>案例 3 · 九安医疗 2022：十倍股的股东户数曲线</b>
+    <p style="margin:6px 0 0">新冠抗原订单驱动，九安医疗从 2021 年 11 月的 6 元一带涨到 2022 年 4 月的 99 元上方。股东户数从启动前的几万户，膨胀到高位时的数十万户——<b>十倍涨幅的过程，就是筹码从少数人派发给数十万散户的过程</b>。随后股价长期下跌，高位接盘者深套。如果你在股吧看到"九安散户多所以主力不拉"，用这课的因果链翻译一下：散户多，是因为已经拉完了。</p>
+  </div>
+  <div class="card">
+    <b>案例 4 · 冠军基金魔咒：你只听说过冠军，没听说过清盘</b>
+    <p style="margin:6px 0 0">每年公募冠军次年业绩大多平庸甚至垫底，媒体年年报道"冠军魔咒"。但更隐蔽的偏差是：每年有<b>数百只基金清盘</b>，它们的净值曲线永远停更，不会出现在任何"基金收益排行"里。你看到的基金业平均收益，是<b>活下来的基金</b>的平均收益——真实全样本（含清盘）比展示出来的更差。选基金只看排行榜，就是在返航飞机上数弹孔。</p>
+  </div>
+
+  <h2><span class="tag p2">六</span>复习巩固（点击翻转）</h2>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">① 什么是身边统计学？它的三重筛选是什么？</div><div class="back">用身边小样本（群/评论区/同事）推断总体。三重筛选：自选筛选（赚钱者更爱发声）、平台筛选（各平台人群不同）、存活筛选（亏光离场者沉默＝幸存者偏差）。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">② 100 人 20 赚 80 亏，赚钱者 90% 发帖、亏钱者 10% 发帖，评论区赚钱率是多少？</div><div class="back">18÷(18+8)≈69%，是真实 20% 的 3.5 倍。"群里人人赚钱只有我亏"是样本偏差，不是你差。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">③ 沃德为什么主张加固弹孔少的引擎？</div><div class="back">样本只有返航飞机：引擎中弹的没回来。弹孔少＝致命伤＝缺席者携带的关键信息。股市对应：爆仓清盘者不发帖，成功学样本缺致命伤信息。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">④ "散户多→主力不拉→不涨"错在哪？真实因果链是什么？</div><div class="back">因果倒置。真实：走强中散户拿不住卖出→户数降→继续涨；尾声高认知资金兑现→散户接盘→户数升→随后跌。散户多是派发尾声的结果/标志，不是不涨的原因。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">⑤ 防身边统计学的四招？</div><div class="back">评论区当情绪非数据（看股东户数趋势）；永远问"谁没说话"；用证伪检验因果（找反例）；警惕"主力"这种不可证伪的万能解释。</div></div>
+
+  <h2><span class="tag p3">七</span>内化掌握（三关）</h2>
+  <div class="q"><b>第一关 · 识别</b>：打开你常看的股吧/群，找三条发言，逐条标注：发言者盈亏状态可能是什么？他没说的样本是什么？<div class="ans">过关标准：每条都能写出"沉默样本"——比如晒单帖的沉默样本是亏钱扛单者；哀嚎帖的沉默样本是闷声赚钱者。</div></div>
+  <div class="q"><b>第二关 · 翻转</b>：把"这票散户太多所以不涨"改写成正确因果链，并说出它暗示的操作。<div class="ans">参考：散户多＝可能已走完主升、处于派发尾声→警报而非等补涨的理由；操作含义是警惕离场而非安心持有。</div></div>
+  <div class="q"><b>第三关 · 费曼</b>：用轰炸机的故事向一个完全不懂股票的人讲清"为什么群里好像人人赚钱"。<div class="ans">过关标准：讲清"样本只含返航者/发声者"，并给出 69% vs 20% 那笔账。讲给对方听，或回「我讲给你听 L21」。</div></div>
+
+  <h2><span class="tag p4">八</span>作业与自测</h2>
+  <p><b>作业</b>：选一只你关注、且股吧里正被骂"散户多主力不拉"的票，查它最近两期<b>股东户数</b>（季报/互动易），对照股价位置判断：户数变化发生在主升段还是尾声？用本课因果链写三句话结论。</p>
+  <details><summary>自测 1 · 为什么"亏钱者全沉默"时评论区赚钱率是 100%？这对应现实中的什么群？</summary><div class="ans">赚钱者 90% 发声、亏钱者 0% 发声→评论区只剩赚钱帖。对应晒单群/带单群：不是人人赚，是亏的被筛掉了。这也是 L23 知识付费割局的样本基础。</div></details>
+  <details><summary>自测 2 · 股东户数下降一定意味着要涨吗？</summary><div class="ans">不一定。它刻画筹码集中，是"因"的一个侧面，不是充分条件；且季报滞后数周。正确用法：结合股价位置看趋势——主升段户数降＝健康，高位户数升＝派发警报。单指标不构成模式（L13 三道检验）。</div></details>
+  <details><summary>自测 3 · "主力洗盘所以跌"和"主力不拉所以不涨"为什么是同一类错误？</summary><div class="ans">都是不可证伪的万能叙事：涨跌都能套进去，无法被反例推翻。L13 要求因果清晰可检验——怎么都说得通的解释等于没有解释，本质是 L19 的合理化辩护词。</div></details>
+
+  <h2><span class="tag p1">速查</span>本课速查卡</h2>
+  <ul class="cheat">
+    <li><b>身边统计学</b>＝身边小样本推总体；三重筛选：自选/平台/存活</li>
+    <li><b>幸存者偏差</b>＝只看见活下来的；沃德轰炸机：加固弹孔少的引擎</li>
+    <li><b>69% vs 20%</b>：发声率差异把赚钱率高估 3.5 倍</li>
+    <li><b>保命提问</b>：谁没说话？沉默样本是什么？</li>
+    <li><b>真实因果</b>：走强中户数降；尾声户数升＝派发警报</li>
+    <li><b>散户多</b>是结果不是原因；"主力不拉"是辩护词</li>
+    <li><b>评论区</b>＝情绪温度计，不是持仓数据；户数看趋势（滞后）</li>
+    <li><b>证伪</b>：散户少的票都涨了吗？一个反例打回伪因果</li>
+  </ul>
+
+  <div class="next">
+    <b>下一课预告 · L22 实盘大赛</b>：比赛排名里藏着更大的幸存者偏差——千万组第一是怎么被看见的，千万个参赛者是怎么沉默的。带着这课的"谁没说话"去看比赛榜单，你会看到完全不同的东西。回「下一课」继续。
+  </div>
+</div>
+</body>
+</html>
