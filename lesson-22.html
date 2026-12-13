@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 实盘大赛数据否定新手误区</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="" href="lesson-19.html">L19 因果倒置</a><a class="" href="lesson-20.html">L20 预期差散户</a><a class="" href="lesson-21.html">L21 幸存者偏差</a><a class="cur" href="lesson-22.html">L22 实盘大赛</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:60px}
+  .demo .out b{color:#f6ad55}
+  .demo .grid{display:grid;grid-template-columns:repeat(50,1fr);gap:1px;margin:8px 0}
+  .demo .cell{aspect-ratio:1;border-radius:1px;background:#fc8181}
+  .demo .cell.win{background:#48bb78}
+  .demo .cell.dim{opacity:.13}
+  .demo .stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+  .demo .stat b{color:#f6ad55;font-size:17px}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  .tl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .tl .ev{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
+  .tl .ev b{display:block;color:var(--accent2);font-size:12.5px}
+  @media(max-width:640px){.cheat{columns:1}.demo .grid{grid-template-columns:repeat(25,1fr)}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L21 已讲 · <b>L22 实盘大赛（本课）</b> · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第二十二课：实盘大赛数据——1300 人半年赛，否定三个投机误区</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L22 ｜ 模块四 认知·心智 ｜ 源自原视频《通过我举办的实盘大赛数据否定几个新手炒股误区——做多中国好人赛完赛总结》（4:12，<a href="https://www.bilibili.com/video/BV1sti3B8EZm">BV1sti3B8EZm</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-13</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>豆子用自己办的「做多中国好人赛」1300 人真金白银半年赛的完赛数据，逐条否定新手的三个投机误区——重仓猛干、单票单吊、超短线操作。</b>数据比任何嘴炮都有说服力：<b>只有 12.4% 的人盈利</b>，进前十的门槛是半年 +105%（不是疯狂翻倍），而冠军"走两步一二三"三个误区一个都不占——持股两个月以上、广泛分仓、仓位不时刻打满。</p>
+    <p style="margin:6px 0 0">这课是 L21（幸存者偏差）的正面对照：L21 说"榜单只让你看见冠军"，这课说"把 1300 人全样本摊开看，你会发现榜单骗你的方向"。也是 L01/L02（风险控制、盈亏同源）的一次大规模真人实验。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l22-tree-tree-title l22-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l22-tree-tree-title">L22 实盘大赛数据知识树</title>
+    <desc id="l22-tree-tree-desc">实盘大赛完赛数据的完整层级：样本清洗、残酷基线、三大误区、冠军画像、同源警告，含三条关联。</desc>
+    <defs>
+      <marker id="l22-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 176 333 C 238 333 238 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 201 C 478 201 478 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 404 333 C 482 333 482 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 333 C 482 333 482 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 333 C 482 333 482 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 420 465 C 490 465 490 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 465 C 490 465 490 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 465 C 490 465 490 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 420 597 C 490 597 490 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 597 C 490 597 490 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 597 C 490 597 490 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 194 C 466 194 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l22-tree-arr)"/>
+    <path d="M 404 333 C 474 333 490 465 420 465" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l22-tree-arr)"/>
+    <path d="M 396 208 C 466 208 490 597 420 597" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l22-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">去模拟盘</text>
+    <rect x="560" y="52" width="132" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">去不满1万一手战神</text>
+    <rect x="560" y="96" width="116" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">1300人真金白银</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">样本清洗</text>
+    <rect x="560" y="140" width="128" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">盈利161人=12.4%</text>
+    <rect x="560" y="184" width="140" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">161名+0.02%盈亏线</text>
+    <rect x="560" y="228" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">87.6%亏钱</text>
+    <rect x="300" y="184" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">残酷基线</text>
+    <rect x="560" y="272" width="116" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">冠军持股&gt;1个月</text>
+    <rect x="560" y="316" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">9月末建仓拿住</text>
+    <rect x="560" y="360" width="116" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">11月初才再建仓</text>
+    <rect x="300" y="316" width="104" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">误区一超短线</text>
+    <rect x="560" y="404" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">仓位不时刻打满</text>
+    <rect x="560" y="448" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">不加杠杆融资</text>
+    <rect x="560" y="492" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">不做短线博弈</text>
+    <rect x="300" y="448" width="120" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">误区二重仓猛干</text>
+    <rect x="560" y="536" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">一篮子航天系</text>
+    <rect x="560" y="580" width="140" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">平潭/海峡/厦门港务</text>
+    <rect x="560" y="624" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">分散建仓</text>
+    <rect x="300" y="580" width="120" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">误区三单票单吊</text>
+    <rect x="24" y="303" width="152" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L22 实盘大赛数据</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">1300人半年赛否定三误区</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="392" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="392" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="400" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="400" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="416" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="416" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="416" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="416" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 先洗样本再看数据：模拟盘/一手战神会污染统计（接L21）</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 超额收益来自拿住与仓位管理，不是高频与满仓</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 全样本基线12.4%盈利：三误区是大多数人的亏钱路径</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>数据从哪来：先洗样本，再看数据</h2>
+  <p>视频开头豆子交代数据源：「做多中国好人赛」半年赛圆满结束，<b>参赛 1300 人</b>。这个样本有三个地方值得先记下，因为它们直接决定结论的可信度：</p>
+  <ol>
+    <li><b>去掉了模拟盘</b>——模拟盘无真实情绪、无冲击成本，样本不客观（L09 的"模拟盘四宗罪"）。</li>
+    <li><b>去掉了不满足 1 万的"一手战神"</b>——拿一手仓来参赛的，盈亏再漂亮也不构成真实交易能力，属于噪声。</li>
+    <li><b>真金白银</b>——剩下的是用自己的钱打了半年的人，动真格。</li>
+  </ol>
+  <div class="card note">
+    <b>还有一个隐藏的筛选方向</b>：豆子特意点出——"能参加到我的比赛的，也是对自己比较自信的一些选手"。也就是说这个样本<b>整体偏乐观自信</b>，不是随机人群。这反而让下面的结果更扎心：<b>连自信的人都只有 12.4% 盈利</b>，那完全不自信、没参赛的大多数呢？（这正是 L21 的"自选筛选"——比赛本身也是个幸存者场。）
+  </div>
+
+  <h2><span class="tag p2">二</span>残酷基线：牛市不产生额外的赚钱效应</h2>
+  <div class="formula">1300 人参赛 → 盈利 <b>161 人</b> = <b>12.4%</b>　（约十分之一出头）<br>其余 <b>87.6%</b> 半年下来是亏的</div>
+  <p>比赛期恰逢 A 股结构性行情，很多人默认"牛市/行情好就该人人赚"。豆子用这一条数据把幻想戳破：<b>牛市不会产生额外的赚钱效应。</b>行情好，只是把赚钱的难度从"逆风"变成了"顺风"，但<b>亏钱的人还是占绝大多数</b>。所以结论落在两件事上：</p>
+  <div class="formula"><b>做好风险控制</b>（L01 本金保护、三道检验）<br><b>小心盈亏同源</b>（L02：好日子的每一分超额，都预售了坏日子的一段）</div>
+  <p>这不是空话。半年赛里 87.6% 的人亏钱，绝大多数不是没抓到牛股，而是在某一次重仓/死扛里把利润连本带利还了回去——<b>风险控制才是牛市里的胜负手。</b></p>
+
+  <div class="demo">
+    <h4>交互 · 1300 人完赛透视：榜单 vs 全样本</h4>
+    <div class="grid" id="grid"></div>
+    <div class="stat">
+      <span>盈利 <b>161</b>（12.4%）</span>
+      <span>亏损 <b>1139</b>（87.6%）</span>
+    </div>
+    <div class="out" id="out">绿＝盈利，红＝亏损。默认显示全部 1300 人。点下面的按钮切换视角——这就是 L21 说的"可见样本 vs 全样本"。</div>
+    <div class="btns" style="margin-top:10px">
+      <button class="on" onclick="view('all',this)">全样本</button>
+      <button onclick="view('top10',this)">只看榜单前十</button>
+      <button onclick="view('break',this)">盈亏线附近（第161名）</button>
+      <button onclick="view('lever',this)">用两融的那批</button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var g=document.getElementById('grid');
+    for(var i=0;i<1300;i++){var c=document.createElement('div');c.className='cell'+(i<161?' win':'');c.id='c'+i;g.appendChild(c);}
+    window.view=function(mode,btn){
+      var bs=document.querySelectorAll('#grid').length?document.querySelectorAll('.demo .btns button'):[];
+      document.querySelectorAll('.demo .btns button').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+      for(var i=0;i<1300;i++){var el=document.getElementById('c'+i);el.classList.remove('dim');}
+      var out=document.getElementById('out');
+      if(mode==='all'){
+        out.innerHTML='全样本 1300 人：<b>161 盈利 / 1139 亏损</b>。你平时在股吧/群里看到的"大家"，只是那 161 个盈利者里最爱发声的一小撮——<b>沉默的 1139 人才是大多数。</b>';
+      }else if(mode==='top10'){
+        for(var i=10;i<1300;i++){document.getElementById('c'+i).classList.add('dim');}
+        out.innerHTML='只看榜单前十：<b>100% 盈利、还有翻倍</b>。但如果这就是你全部的样本，你会以为"牛市人人赚"——<b>L21 幸存者偏差，比赛榜单就是最大的现场。</b>';
+      }else if(mode==='break'){
+        for(var i=0;i<1300;i++){if(i<155||i>167)document.getElementById('c'+i).classList.add('dim');}
+        out.innerHTML='盈亏线附近（第 155–167 名）：收益率在 <b>+0.02% 上下</b>。第 161 名勉强正收益，第 162 名就是亏——<b>绝大多数人被压缩在"零"这条线附近挣扎。</b>';
+      }else{
+        for(var i=0;i<1300;i++){if(i<150)document.getElementById('c'+i).classList.add('dim');}
+        out.innerHTML='用两融（仓位超 100%）的那批：获奖者里只有 <b>1 人</b>加了杠杆，<b>大多数用两融的人在倒数的收益率里</b>——重仓猛干＋杠杆，恰恰是垫底的共同特征。';
+      }
+    };
+  })();
+  </script>
+
+  <h2><span class="tag p3">三</span>进前十只需要 +105%：疯狂翻倍是幻觉</h2>
+  <p>很多人想象牛市里"大佬疯狂翻倍、一年十倍八倍"。数据说了实话：</p>
+  <table>
+    <tr><th>指标</th><th>数值</th><th>意味着什么</th></tr>
+    <tr><td>进前十门槛（获奖线）</td><td>半年 <b>+105%</b></td><td>不用十倍八倍，翻倍左右就能进前十</td></tr>
+    <tr><td>冠军收益率</td><td><b>+245%</b></td><td>全场第一，五个月 2.45 倍</td></tr>
+    <tr><td>获奖者资金体量</td><td><b>8 个十万级＋1 个百万级＋1 个万级</b></td><td>没有神话级的巨鲸，靠的也不是资金碾压</td></tr>
+  </table>
+  <p>两条反常识推论：</p>
+  <ol>
+    <li><b>进前十不需要加杠杆融资做短线博弈。</b>获奖者里只有 1 人两融（仓位超 100%），其余 9 人都没碰；<b>大多数用两融的人，落在倒数的收益率里</b>——杠杆是垫底人群的共同特征，不是登顶的捷径。</li>
+    <li><b>收益需要时间沉淀。</b>大多数获奖者 7 月、8 月就参赛了，最晚的 9 月初入场。半年赛里他们靠的不是最后一周的爆发，而是<b>一路拿住</b>。急于求成的人，早在中途就被自己的操作甩下车了。</li>
+  </ol>
+
+  <h2><span class="tag p1">四</span>冠军画像：三个误区，他一个都不占</h2>
+  <p>冠军 ID 叫<b>"走两步一二三"</b>，参赛仅五个月。豆子把他的交割单摊开，逐条对照新手的三大投机误区——结果三个全被否定：</p>
+
+  <h3>误区一：超短线操作</h3>
+  <p>直觉："高收益必须靠天天打板、频繁进出"。实际：冠军<b>平均持股时长两个月以上</b>——9 月末建仓"平潭发展"等一批，之后没有任何多余操作一直持仓；11 月初再建仓商业航天（航天系），<b>整个 12 月零建仓</b>，就这么拿到了第一。</p>
+  <div class="card good">
+    <b>反直觉点</b>：他五个月就做两三次建仓动作，剩下的时间全是"拿住"。<b>超额收益来自持仓周期的耐心，不是换手率。</b>L18 讲过"会卖的是徒弟、会买的是师傅"——这里补一句：<b>拿得住的是祖师爷。</b>
+  </div>
+
+  <h3>误区二：重仓猛干（时刻满仓）</h3>
+  <p>直觉："看准了就梭哈，把子弹打满"。实际：<b>他的仓位不是时刻打满的</b>，也不加杠杆融资。对照全场数据更狠——大多数上杠杆（两融）的人排名倒数。<b>满仓＋杠杆 = 把"偶尔看对"的收益，用"一次看错"全部清零。</b></p>
+
+  <h3>误区三：单票单吊</h3>
+  <p>直觉："集中火力押一只，押对就翻身"。实际：<b>他分仓分得非常细、广泛地分散</b>——9 月末同时建了平潭发展、海峡创新、厦门港务等多只，11 月建的是航天系一篮子（机电/动力/工程/科技/发展）。<b>用分散换存活，再让时间放大正确的一批。</b></p>
+
+  <div class="card warn">
+    <b>豆子的原话总结</b>："很多人觉得超额收益一定要重仓猛干、单票单吊、超短线操作。事实上我们的第一，这三个都不占——仓位不时刻打满、广泛分仓、持仓时间非常久。<b>他算是有力地回击了你们大多数人的这三个投机性误区。</b>"
+  </div>
+
+  <h2><span class="tag p4">五</span>冠军交割单还原（商业航天一篮子）</h2>
+  <p>把视频里那张交割单还原成时间线（方向：建仓／清仓，价格为约数）：</p>
+  <div class="tl">
+    <div class="ev"><b>09-29 清仓</b>南华仪器 13.02<br>朗进科技 17.79</div>
+    <div class="ev"><b>09-30 建仓</b>平潭发展 3.53<br>海峡创新 4.92<br>厦门港务 8.21</div>
+    <div class="ev"><b>10-10 清仓</b>冠中生态 22.27</div>
+    <div class="ev"><b>11-14 建仓</b>航天机电 8.68<br>航天动力 16.65<br>航天工程 19.06<br>航天科技 19.48</div>
+    <div class="ev"><b>11-18 建仓</b>航天发展 11.03</div>
+    <div class="ev"><b>12 月</b>零操作<br>持到完赛</div>
+  </div>
+  <p>两个细节最值得看：一是<b>同一主题买一篮子</b>（航天系五只），既做对了方向，又不把命运押在一只票的利空上；二是<b>9 月底那批一直拿到完赛</b>，中间行情反复他也不动。<b>"重仓猛干、单票单吊、超短线"三个误区，在每一笔里都找不到影子。</b></p>
+
+  <h2><span class="tag p2">六</span>真实案例</h2>
+  <div class="card">
+    <b>案例 1 · 做多中国好人赛半年赛（本课原案）</b>
+    <p style="margin:6px 0 0"><b>事实</b>：1300 人参赛，盈利 161 人（12.4%）；进前十门槛半年 +105%，冠军 +245%；冠军平均持股两个月以上、广泛分仓、仓位不时刻打满、不加杠杆。获奖者中仅 1 人两融，多数用两融者排名倒数。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：牛市不产生额外赚钱效应；风险控制＋盈亏同源才是胜负手；三大投机误区（重仓猛干/单票单吊/超短线）被冠军交割单逐条否定。</p>
+  </div>
+  <div class="card">
+    <b>案例 2 · 2015 配资盘：杠杆选手的垫底结局</b>
+    <p style="margin:6px 0 0"><b>事实</b>：2015 年牛市高峰，配资盘规模破两万亿，杠杆资金在 6 月见顶后遭遇去杠杆踩踏，多轮千股跌停，配资客普遍爆仓清零。与比赛数据同构：<b>用杠杆的那批，最终排在倒数的位置</b>——只是现实里的"倒数"是清零。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：重仓猛干＋杠杆＝把偶尔看对用一次看错清零；风险控制（L01）先于收益追求。</p>
+  </div>
+  <div class="card">
+    <b>案例 3 · 中远海控/九安医疗：拿得住的人 vs 频繁进出的人</b>
+    <p style="margin:6px 0 0"><b>事实</b>：中远海控 2020–2021 从 3 元到 25 元上方（一年近十倍）、九安医疗 2021–2022 从 6 元到 99 元（五个月十几倍），中间无数个 20% 级别的回调。真正吃满的人靠的是<b>持仓不动</b>；试图在每个回调高抛低吸的人，大多在上升途中被甩下车、又不敢追回。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：超额收益来自持仓周期，不是换手率；冠军两个月不操作，正是这类行情的正确姿势。</p>
+  </div>
+  <div class="card">
+    <b>案例 4 · 冠军基金魔咒与"时间沉淀"的反面</b>
+    <p style="margin:6px 0 0"><b>事实</b>：公募年度冠军次年普遍平庸甚至垫底（2020 冠军次年回撤 30%+ 的案例见诸媒体），因为"年度冠军"多是短期极致风格押注——重仓单一赛道、高换手、赌一个方向，运气兑现后均值回归。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：与比赛冠军形成对照——比赛冠军赢在"分散＋拿住＋不满仓"，基金冠军多是"单押＋高换手＋满仓"；前者可复制，后者不可复制。</p>
+  </div>
+
+  <h2><span class="tag p3">七</span>复习巩固（点击翻转）</h2>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">① 1300 人半年赛，多少人盈利？豆子由此推出什么结论？</div><div class="back">161 人（12.4%），87.6% 亏损。结论：牛市不会产生额外的赚钱效应；做好风险控制、小心盈亏同源，才是更重要的事。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">② 进前十的门槛是多少？冠军收益率是多少？</div><div class="back">进前十＝半年 +105%；冠军 +245%。不用"疯狂翻倍、一年十倍八倍"——翻倍左右就能进前十。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">③ 三大投机误区是什么？冠军分别怎么反驳？</div><div class="back">重仓猛干（他仓位不时刻打满、不加杠杆）、单票单吊（他广泛细密分仓）、超短线操作（他平均持股两个月以上）。三个都不占，还拿了第一。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">④ 用两融（杠杆）的参赛者结果如何？</div><div class="back">获奖者里只有 1 人两融、仓位超 100%；大多数用两融的人在倒数的收益率里——杠杆是垫底特征，不是登顶捷径。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">⑤ "收益需要时间沉淀"在数据里怎么体现？</div><div class="back">大多数获奖者 7、8 月就参赛，最晚 9 月初入场；冠军 9 月底建仓一批、11 月再建一批，12 月零操作拿完全程——靠拿住，不是靠最后爆发。</div></div>
+
+  <h2><span class="tag p1">八</span>内化掌握（三关）</h2>
+  <div class="q"><b>第一关 · 识别</b>：回忆你最近三次亏损的操作，逐条对号：是重仓猛干、单票单吊，还是超短线？<div class="ans">过关标准：每笔亏损能明确归入至少一个误区，并写出"如果按冠军的姿势（分散/不满仓/拿住）会怎样"。</div></div>
+  <div class="q"><b>第二关 · 换算</b>：算出你当前策略的"半年门槛"——如果你想半年进前十（+105%），平均每个月需要多少？你的换手率能支撑吗？<div class="ans">参考：+105%/半年 ≈ 每月 +12.7%（复利口径 12.7%）。高换手意味着每次进出都要赚足，容错极低；低换手只需方向对一次并拿住。</div></div>
+  <div class="q"><b>第三关 · 费曼</b>：用"161/1300"这个数字，向一个总想梭哈的新手讲清"为什么牛市里大多数人还是亏钱"。<div class="ans">过关标准：讲清"行情好只是难度降低、不是稳赚"，并落到风险控制＋盈亏同源两句。回「我讲给你听 L22」讲给我听。</div></div>
+
+  <h2><span class="tag p4">九</span>作业与自测</h2>
+  <p><b>作业</b>：把你自己的最近一个完整持仓周期写成"交割单时间线"（日期＋动作＋方向），对照冠军那张：你的建仓频率是他的几倍？你的平均持股时长够一个月吗？写一句改进结论。</p>
+  <details><summary>自测 1 · 为什么"牛市不产生额外赚钱效应"？这句话和"赚钱效应"是什么关系？</summary><div class="ans">行情（牛市）是环境，不是收益本身。赚钱效应/亏钱效应来自你和对手盘的认知差与博弈（L02/L20），牛熊只改变兑现的顺逆风。数据证据：牛市里 87.6% 的人照样亏。</div></details>
+  <details><summary>自测 2 · 冠军"广泛分仓"和"单票单吊"的期望值差在哪？</summary><div class="ans">单吊：命中率高收益但一次利空/黑天鹅就清零（方差巨大）；分仓：单票贡献摊薄，但存活率高、拿得住，用时间让正确的方向复利。冠军选择的是"可存活的正期望"，不是"最大单次赔率"。</div></details>
+  <details><summary>自测 3 · 用两融的人排名倒数，能不能推出"杠杆一定亏钱"？</summary><div class="ans">不能强推因果（L21 警惕倒置）。数据是相关性：爱加杠杆的人往往也重仓、单押、高换手，是"投机误区"的集合。杠杆放大了他们本来就错的路径。正确结论：杠杆不会救一个坏模式，只会让坏模式死得更快。</div></details>
+
+  <h2><span class="tag p2">速查</span>本课速查卡</h2>
+  <ul class="cheat">
+    <li><b>样本</b>：1300 人真金白银半年赛，去模拟盘、去不满 1 万的一手战神</li>
+    <li><b>基线</b>：161/1300 = 12.4% 盈利；牛市不产生额外赚钱效应</li>
+    <li><b>前十门槛</b>：半年 +105%；冠军 +245%</li>
+    <li><b>获奖者体量</b>：8 十万级＋1 百万级＋1 万级；仅 1 人两融</li>
+    <li><b>杠杆</b>：多数用两融者排名倒数——垫底特征</li>
+    <li><b>冠军三不占</b>：不重仓、不单吊、不超短</li>
+    <li><b>冠军姿势</b>：持股 ≥2 个月、广泛分仓、仓位不满、12 月零操作</li>
+    <li><b>时间沉淀</b>：多数获奖者 7–8 月参赛，最晚 9 月初</li>
+    <li><b>胜负手</b>：风险控制＋盈亏同源，不是换手率</li>
+  </ul>
+
+  <div class="next">
+    <b>下一课预告 · L23 知识付费</b>：数据告诉你"高手不靠短线梭哈"之后，下一个坑就在门口——市面上教交易的知识付费值不值？带着这课"数据 vs 叙事"的眼光去看，你会知道该为谁付费、该警惕谁。回「下一课」继续。
+  </div>
+</div>
+</body>
+</html>
