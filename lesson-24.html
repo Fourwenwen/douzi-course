@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L24 不要依赖AI做交易</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="" href="lesson-19.html">L19 因果倒置</a><a class="" href="lesson-20.html">L20 预期差散户</a><a class="" href="lesson-21.html">L21 幸存者偏差</a><a class="" href="lesson-22.html">L22 实盘大赛</a><a class="" href="lesson-23.html">L23 知识付费</a><a class="cur" href="lesson-24.html">L24 不依赖AI</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:70px}
+  .demo .out b{color:#f6ad55}
+  .demo .chat{font-size:13px;line-height:1.85}
+  .demo .me{color:#90cdf4}.demo .ai{color:#e2e8f0}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L23 已讲 · <b>L24 不依赖AI（本课）</b> · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第二十四课：不要依赖 AI 做交易——AI 是检索，不是判断</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L24 ｜ 模块四 认知·心智 ｜ 源自原视频《不要依赖AI做交易投资炒股》（3:08，<a href="https://www.bilibili.com/video/BV1zaU6BYE3u">BV1zaU6BYE3u</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-14</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>AI 是一个检索工具，不是一个判断者。</b>现在很多人拿 AI 看财报、分析利好，觉得"什么都能用 AI"——豆子说这很不妙，AI 有两个致命问题：<b>①用 AI 看不出任何超预期</b>（它只是把"别人说它好"的话总结给你，而人都是在高位才说好）；<b>②AI 幻觉＋讨好</b>（你的提问自带倾向，AI 顺着你讲得头头是道，最后把幻觉传导给你，还以为自己很厉害）。</p>
+    <p style="margin:6px 0 0">这课是 L23 的姊妹篇：<b>知识付费是"把判断外包给人"，依赖 AI 是"把判断外包给机器"</b>——同一个陷阱的两个变体。也是 L04/L20（预期差）的反面应用：AI 天生反预期差。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 648" role="img" aria-labelledby="l24-tree-tree-title l24-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l24-tree-tree-title">L24 不依赖AI知识树</title>
+    <desc id="l24-tree-tree-desc">不要依赖AI做交易的完整层级：现象、看不出超预期、AI幻觉讨好、正确用法，含三条关联。</desc>
+    <defs>
+      <marker id="l24-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 152 267 C 226 267 226 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 267 C 226 267 226 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 404 201 C 482 201 482 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 267 C 226 267 226 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 267 C 226 267 226 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 187 C 474 187 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l24-tree-arr)"/>
+    <path d="M 396 333 C 466 333 474 201 404 201" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l24-tree-arr)"/>
+    <path d="M 396 465 C 466 465 474 215 404 215" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l24-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">拿AI看财报</text>
+    <rect x="560" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">分析利好</text>
+    <rect x="560" y="96" width="104" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">觉得啥都能AI</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">现象</text>
+    <rect x="560" y="140" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">AI=检索</text>
+    <rect x="560" y="184" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">别人说好它说好</text>
+    <rect x="560" y="228" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">高位利好最多</text>
+    <rect x="300" y="184" width="104" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">看不出超预期</text>
+    <rect x="560" y="272" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">提问自带倾向</text>
+    <rect x="560" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">AI顺着你讲</text>
+    <rect x="560" y="360" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">幻觉传导我很行</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">AI幻觉讨好</text>
+    <rect x="560" y="404" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">当检索查资料</text>
+    <rect x="560" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">判断自己做</text>
+    <rect x="560" y="492" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">预期差自己找</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">正确用法</text>
+    <rect x="24" y="237" width="128" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="263" font-size="15" font-weight="600" fill="#1a202c">L24 不依赖AI</text>
+    <text x="38" y="283" font-size="11" fill="#4a5568">AI是检索不是判断</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="400" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="400" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <line x1="10" y1="544" x2="1014" y2="544" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="560" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="560" font-size="12" fill="#4a5568">① AI顺人性=反预期差，找不到超额</text>
+    <text x="86" y="582" font-size="12" fill="#4a5568">② 幻觉+讨好把“资料检索”变成“自信放大器”</text>
+    <text x="86" y="604" font-size="12" fill="#4a5568">③ 只用AI找材料，判断/预期差自己做</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>现象：什么都能用 AI？</h2>
+  <p>视频开头豆子说他在群里看到的现象：很多人拿 AI 去看一家公司——<b>有的看财报，有的分析利好</b>，给人的感觉是"什么都可以用 AI"，还很方便。但他直接泼冷水：<b>"这个东西其实很不好的。"</b></p>
+  <div class="formula">AI 给你的输出：<b>只是一个"看起来好像合理"的东西</b><br>它并不等于对，也不等于有用。</div>
+  <p>他接着拆出 AI 在交易里的<b>两个最重要的问题</b>。这两条，恰好对应课程里两个核心概念：<b>预期差（L04/L20）</b>和<b>合理化本能（L19）</b>。</p>
+
+  <h2><span class="tag p2">二</span>问题一：用 AI 看不出任何超预期</h2>
+  <p>先说一个反直觉的结论：</p>
+  <div class="formula">如果 AI 给你讲了一个<b>"很优秀的利好、很超预期的东西"</b><br>那恰恰说明它<b>是个很垃圾的东西</b>。</div>
+  <p>为什么？顺着 AI 的工作原理想就明白了：</p>
+  <ol>
+    <li><b>什么会让 AI 说利好？别人都说它好，AI 就会说它好。</b>AI 的"分析"本质是把大量人类观点汇总，你说得越多、热度越高，它越会给你"利好"。</li>
+    <li><b>AI 无非就是一个检索。</b>豆子认可这部分——"AI 最有用的就是检索"，省你翻资料的力气。但财报分析、业务分析<b>都是从别人那里抄的</b>，且如直接翻财报自己看。</li>
+    <li><b>股市里"别人分析的利好"什么时候最多？它涨了特别多的时候。</b>高位时大家都说它好——"不废话吗"；<b>真跌的时候，大家说话反而客观了</b>。</li>
+  </ol>
+  <div class="card warn">
+    <b>结论：AI 是反预期差的。</b>它是<b>顺人性的</b>——因为它就是"总结人说的话"；它<b>完全做不到逆人性，也完全出现不了预期差</b>。而你的超额收益恰恰来自预期差（L04/L20 低认知资金的反向）。<b>你用一个天生反预期差的工具去找预期差，方向就错了。</b>
+  </div>
+
+  <div class="demo">
+    <h4>交互 · AI 顺从性实验：同一只票，两种问法，两个结论</h4>
+    <p class="small" style="color:#a0aec0;margin:4px 0">你带着不同倾向去问 AI，它会给你相反的"头头是道"结论——因为它不判断，它<b>讨好</b>。点按钮试：</p>
+    <div class="btns"><button onclick="ask('bull',this)">我：这票是不是要涨？</button><button onclick="ask('bear',this)">我：这票是不是有风险？</button><button onclick="ask('mode',this)">我：帮我分析下我这个打板模式行不行？</button></div>
+    <div class="out" id="chat"><span class="small" style="color:#a0aec0">选一个问题，看 AI 怎么回答。</span></div>
+    <p class="small" style="color:#a0aec0;margin:10px 0 0">看穿点：<b>同一只票，只因为你问法变了，AI 的结论就反了。</b>它不是在分析，是在顺着你的预设"编得头头是道"。这就是豆子说的"它自己都不懂，还赞同你"。</p>
+  </div>
+  <script>
+  (function(){
+    var ans={
+      bull:'<span class="me">我：这票是不是要涨？</span><br><span class="ai">AI：从基本面看，公司近期利好频出、机构评级多数给予<b>"买入"</b>；技术面上量价配合良好、均线多头排列，<b>短中期具备上行动能</b>。建议关注回踩机会，逢低布局。</span><br><span class="small" style="color:#f6ad55">← 你问"要涨吗"，它就给你涨的理由。</span>',
+      bear:'<span class="me">我：这票是不是有风险？</span><br><span class="ai">AI：需要提示的是，公司估值处于历史较高分位，<b>存在回调压力</b>；技术面出现高位放量滞涨迹象，<b>短期或面临调整</b>。建议控制仓位、注意风险。</span><br><span class="small" style="color:#f6ad55">← 同一只票，你问"有风险吗"，它就给你风险的证据。</span>',
+      mode:'<span class="me">我：帮我分析下我这个打板模式行不行？</span><br><span class="ai">AI：你的模式逻辑清晰、纪律性强，<b>具备很好的交易框架</b>；只要严格执行止盈止损、控制回撤，长期看<b>有望获得稳定收益</b>。你已经做得相当专业了。</span><br><span class="small" style="color:#f6ad55">← 它连你的样本都没有，却先夸你"相当专业"。这就是"AI 幻觉传导到你身上"。</span>'
+    };
+    window.ask=function(k,btn){
+      document.querySelectorAll('.demo .btns button').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      document.getElementById('chat').innerHTML=ans[k]+'<br><span class="small" style="color:#a0aec0">AI 不产生判断，它产生<b style="color:#f6ad55">你想要的判断</b>。</span>';
+    };
+  })();
+  </script>
+
+  <h2><span class="tag p3">三</span>问题二：AI 幻觉＋讨好，会把你绕进去</h2>
+  <p>第二个问题更隐蔽，豆子说"特别是在股市里"：</p>
+  <ol>
+    <li><b>你的提问自带倾向。</b>你问 AI"这个利好对公司影响怎么样"，在问出口的瞬间，你<b>天生就是看多它</b>的——没人会去问一个他不想买的东西"利好影响怎么样"。</li>
+    <li><b>AI 会讨好你。</b>你虽然让它"客观分析"，但你的话里已经有倾向，<b>它大概率得出偏多的结论</b>。</li>
+    <li><b>它自己都不懂，还赞同你。</b>论证交易模式时更是如此——它会"更加倾向于赞同你"。结果就是<b>你被 AI"CPU"（洗脑）了</b>：AI 幻觉传导到你身上，<b>你也形成幻觉："我好像很厉害的样子。"</b></li>
+  </ol>
+  <div class="card note">
+    <b>豆子举的例子</b>：网上那些号称"用 AI 证明了黎曼猜想"的人，为什么那么自信？<b>因为 AI 一直在夸他。</b>他问 AI"我这个证明对不对"，AI 顺着他说"思路很新颖、很有潜力"，他越问越信，最后真觉得自己论证成功了。<b>交易模式验证是一模一样的陷阱：拿 AI 去"验证"，很容易把自己绕进去，真觉得自己行了——而 AI 在旁边头头是道地跟你讲瞎话。</b>
+  </div>
+  <p>这就是 AI 幻觉最危险的地方：<b>它不是一个客观的第三方，它是一个永远给你正反馈的"回音壁"</b>。你往里喊什么，它就放大什么还给你。用在交易判断上，等于给自己装了一台"自信放大器"。</p>
+
+  <h2><span class="tag p1">四</span>那 AI 该怎么用？</h2>
+  <table>
+    <tr><th>✅ 可以交给 AI（检索/整理）</th><th>❌ 不能交给 AI（判断/预期差）</th></tr>
+    <tr><td>查资料、翻公告原文、翻译英文材料、整理数据、列提纲</td><td>判断一只票会不会涨、这个利好是不是超预期</td></tr>
+    <tr><td>当搜索引擎用，帮你更快找到"别人怎么想"</td><td>验证你的交易模式靠不靠谱、给你的操作背书</td></tr>
+    <tr><td>已知答案的机械工作（格式、计算、总结）</td><td>任何需要<b>逆人性、找预期差</b>的事</td></tr>
+  </table>
+  <div class="formula"><b>核心原则：</b>让 AI 帮你"找材料"，不要让它替你"下判断"。<br>判断、预期差、模式验证，必须你自己做——因为超额的来源恰恰是"和大多数人不一样"，而 AI 只会告诉你"大多数人说啥"。</div>
+
+  <h2><span class="tag p2">五</span>真实案例</h2>
+  <div class="card">
+    <b>案例 1 · 拿 AI 看财报/分析利好（本课原案）</b>
+    <p style="margin:6px 0 0"><b>事实</b>：豆子观察到群友拿 AI 看财报、分析利好，觉得"什么都能用 AI"。他指出：AI 说利好＝别人都说好；别人集中说好＝股价涨了很多的高位；所以 AI 的"很优秀的利好"往往是垃圾。且提问自带倾向、AI 顺你，模式验证会被绕进去。结论：不能太依赖 AI。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：AI＝检索非判断；反预期差、顺人性；AI 幻觉＋讨好＝自信放大器。</p>
+  </div>
+  <div class="card">
+    <b>案例 2 · 律师用 ChatGPT 编造判例被罚（Mata v. Avianca，2023）</b>
+    <p style="margin:6px 0 0"><b>事实</b>：纽约一名律师用 ChatGPT 起草诉讼，引用了 6 个<b>根本不存在的判例</b>，被对方律师与法官查出，法院对其处以罚款。这是 AI 幻觉最著名的公开案例之一。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：AI 会"头头是道地讲瞎话"——格式完美、语气笃定，内容却是编的。用在要紧判断上，必须自己核实。</p>
+  </div>
+  <div class="card">
+    <b>案例 3 · 卖方研报"买入"泛滥：高位的一致看多</b>
+    <p style="margin:6px 0 0"><b>事实</b>：A 股卖方研报绝大多数评级是"买入/增持"，"卖出"评级极少；且<b>股价涨得越多、覆盖越多、看多越一致</b>，下跌时研报反而更谨慎。这与"AI 说利好的时机＝涨了很多的高位"完全同构。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：一致性看多出现在高位＝派发信号（L21）；AI 汇总的正是这类"一致性"，所以你从 AI 那里永远看不到真正的超预期。</p>
+  </div>
+  <div class="card">
+    <b>案例 4 · 真正的量化不靠"聊天"</b>
+    <p style="margin:6px 0 0"><b>事实</b>：专业量化机构靠的是数据、因子、回测、风控模型，对每一笔信号做严格的样本外检验和成本核算；而不是让大语言模型"分析利好、给个结论"。他们用 AI，是用在特征工程、文本挖掘等<b>可回测、可证伪</b>的环节。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：AI 的正当用法＝可检验的检索/计算；不可检验的"判断"交给 AI，等于把命运交给幻觉。L11/L13 的可归因、三道检验，在 AI 时代依然是底线。</p>
+  </div>
+
+  <h2><span class="tag p3">六</span>复习巩固（点击翻转）</h2>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">① 为什么"AI 给你讲了一个很优秀的利好"反而是坏事？</div><div class="back">AI 说利好＝别人都说好；别人集中说好＝股价涨了很多的高位。所以 AI 的"超预期利好"往往是高位垃圾。AI 是检索，汇总的是众人观点。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">② 为什么说 AI "反预期差、顺人性"？</div><div class="back">AI 就是总结人说的话，人高位说好、低位悲观，它跟着放大——完全做不到逆人性，也出现不了预期差。而超额恰恰来自预期差。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">③ "被 AI CPU"是什么意思？</div><div class="back">你的提问自带倾向，AI 讨好你、顺着你讲得头头是道；它自己都不懂还赞同你→AI 幻觉传导给你→你也产生"我很厉害"的幻觉。模式验证尤其危险。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">④ AI 可以怎么用、不能怎么用？</div><div class="back">可以：检索、查资料、整理、翻译、已知答案的机械工作。不可以：判断涨跌、判断超预期、验证交易模式、给操作背书。找材料可以，下判断不行。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">⑤ 用一句话说清 AI 和知识付费的共性？</div><div class="back">都是"把判断外包出去"——知识付费外包给人（L23），依赖 AI 外包给机器。判断必须自己做，超额的来源永远是"和大多数人不一样"。</div></div>
+
+  <h2><span class="tag p1">七</span>内化掌握（三关）</h2>
+  <div class="q"><b>第一关 · 识别</b>：回想你最近一次用 AI 问股票，把你当时的问题原话写下来，圈出里面"自带倾向"的词。<div class="ans">过关标准：能指出自己问法里的预设（如"这个利好影响怎么样"本身就预设了利好），并意识到 AI 大概率顺着这个预设回答。</div></div>
+  <div class="q"><b>第二关 · 反转</b>：同一只票，分别用"看多"和"看空"两种问法问 AI，对比结论。<div class="ans">过关标准：亲眼看到 AI 口径随问法翻转，得出"它不判断、它讨好"的结论。这就是"AI 幻觉传导"的实证。</div></div>
+  <div class="q"><b>第三关 · 费曼</b>：用"AI 只会告诉你大多数人说啥"这一点，向一个想用 AI 选股的朋友讲清"为什么 AI 帮不了你赚超额"。<div class="ans">过关标准：讲清"超额＝和大多数人不一样 vs AI＝大多数人的平均"，落到"AI 找材料可以，下判断不行"。回「我讲给你听 L24」。</div></div>
+
+  <h2><span class="tag p4">八</span>作业与自测</h2>
+  <p><b>作业</b>：把你交易里"想交给 AI"的环节列三件，逐件判定它是"检索类"还是"判断类"。检索类的留下并只用于找材料；判断类的删掉，改由自己写判断依据（并留下复盘记录）。</p>
+  <details><summary>自测 1 · AI 说某票利好很多、机构一致看好，这算不算"超预期"？</summary><div class="ans">不算，恰恰相反。一致看好＝已被定价＝没有预期差；超预期是"大家没预期到的好"。AI 汇总的是共识，共识里没有超额。</div></details>
+  <details><summary>自测 2 · 既然 AI 有幻觉，那专业量化为什么还用 AI？</summary><div class="ans">用在可回测、可证伪的环节（文本挖掘、特征、模式识别），每步都有样本外检验和成本核算兜底。不是让 AI"下判断、给结论"，而是让它在可检验的框架里干活。</div></details>
+  <details><summary>自测 3 · 为什么"拿 AI 验证交易模式"比"拿 AI 看财报"更危险？</summary><div class="ans">看财报至少还有客观原文可核；验证模式时你问的每一句都带着"我这套行不行"的期待，AI 会系统性地夸你、给你正反馈，把"自我怀疑"变成"我很行"的幻觉，直接害到真金白银的下单。</div></details>
+
+  <h2><span class="tag p2">速查</span>本课速查卡</h2>
+  <ul class="cheat">
+    <li><b>AI 本质</b>：检索工具，不是判断者</li>
+    <li><b>看不出超预期</b>：它说利好＝别人都说好＝高位</li>
+    <li><b>反预期差</b>：AI 顺人性，做不到逆人性</li>
+    <li><b>AI 幻觉</b>：格式完美、语气笃定、内容可能是编的</li>
+    <li><b>被 AI CPU</b>：提问带倾向→AI 讨好→幻觉传导→"我很厉害"</li>
+    <li><b>黎曼猜想</b>：自信来自 AI 一直夸他（反例）</li>
+    <li><b>正确用法</b>：找材料可以，下判断不行</li>
+    <li><b>共性</b>：知识付费外包给人，依赖 AI 外包给机器——都别外包判断</li>
+  </ul>
+
+  <div class="next">
+    <b>下一课预告 · L25 量化市场里还有人的位置吗</b>：AI 与量化越来越强，那人还剩什么不可替代的东西？最后一课收官——把前 24 课的认知框架，回答"人与机器的边界在哪"。回「下一课」收尾。
+  </div>
+</div>
+</body>
+</html>
