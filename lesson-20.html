@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 预期差与散户行为</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="" href="lesson-19.html">L19 因果倒置</a><a class="cur" href="lesson-20.html">L20 预期差散户</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L19 已讲 · <b>L20 预期差与散户（本课）</b> · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第二十课：预期差与散户行为——赚低认知资金的钱</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L20 ｜ 模块四 认知·心智 ｜ 源自原视频《讲讲预期差和散户行为》（3:29，<a href="https://www.bilibili.com/video/BV1c5tn6aEJY">BV1c5tn6aEJY</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-06</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>做预期差的目的，是赚"低认知资金"的钱。</b>散户的典型行为（抄底摸顶/追高/极端印象）就是低认知的表现；盈亏同源决定了<b>认知最低的人承担最大的亏钱效应</b>；而 A 股散户多、低认知资金多，所以<b>获得超额收益的难度远比美股低</b>。</p>
+    <p style="margin:6px 0 0">这课把 L04 的"预期差/认知梯度"落到"对手盘画像"：你的超额来自谁的认知差？答案是散户式的低认知行为。识别它，就是识别你的利润来源。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l20-tree-tree-title l20-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l20-tree-tree-title">L20 预期差与散户知识树</title>
+    <desc id="l20-tree-tree-desc">预期差与散户行为的完整层级：预期差回顾、散户行为、认知最低者亏最多、A股超额易、反向利用，含三条关联。</desc>
+    <defs>
+      <marker id="l20-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 176 333 C 238 333 238 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 201 C 478 201 478 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 420 333 C 490 333 490 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 333 C 490 333 490 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 420 333 C 490 333 490 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 176 333 C 238 333 238 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 597 C 478 597 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 597 C 478 597 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 194 C 466 194 490 333 420 333" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l20-tree-arr)"/>
+    <path d="M 396 465 C 466 465 466 69 396 69" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l20-tree-arr)"/>
+    <path d="M 396 208 C 466 208 466 597 396 597" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l20-tree-arr)"/>
+    <rect x="560" y="8" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">真实−已隐含预期</text>
+    <rect x="560" y="52" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">认知不均产生差</text>
+    <rect x="560" y="96" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">站高认知侧</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">预期差回顾</text>
+    <rect x="560" y="140" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">抄底摸顶</text>
+    <rect x="560" y="184" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">追高/极端印象</text>
+    <rect x="560" y="228" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">看认知不看资金量</text>
+    <rect x="300" y="184" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">散户行为</text>
+    <rect x="560" y="272" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">盈亏同源</text>
+    <rect x="560" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">赚尾段小钱</text>
+    <rect x="560" y="360" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">亏钱期接最大刀</text>
+    <rect x="300" y="316" width="120" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">认知最低亏最多</text>
+    <rect x="560" y="404" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">散户/低认知多</text>
+    <rect x="560" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">对手盘弱</text>
+    <rect x="560" y="492" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">美股机构主导难</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">A股超额易</text>
+    <rect x="560" y="536" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">狂热时兑现</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">恐慌时低吸</text>
+    <rect x="560" y="624" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">不把自己变散户</text>
+    <rect x="300" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">反向利用</text>
+    <rect x="24" y="303" width="152" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L20 预期差与散户</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">赚低认知资金的钱</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="392" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="392" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="416" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="416" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="392" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 散户低认知行为导致其承担最大亏钱效应</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 市场结构(散户多)决定超额难度</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 识别散户行为=识别反向利用机会</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>预期差回顾：赚"已隐含预期"与"真实"之差</h2>
+  <p>回顾 L04：价格反映的是<b>市场已隐含的预期</b>，超额来自"真实情况 − 已隐含预期"的差（预期差）。而预期差之所以存在，是因为<b>市场参与者的认知不均</b>——有人（高认知）先看到真实，有人（低认知）还停在旧预期/极端印象里。</p>
+  <p>所以"做预期差"的本质＝<b>站在高认知一侧，赚低认知一侧的钱</b>。本课要回答：低认知一侧长什么样？</p>
+
+  <h2><span class="tag p1">二</span>散户行为的表现形式：抄底摸顶</h2>
+  <p>豆子指出散户行为的典型形式：<b>"它是一种抄底摸顶的行为"</b>——跌了猜底去抄、涨了猜顶去摸/追。很多人把这种行为和"资金量小"挂钩（以为散户=钱少），但豆子纠正：<b>关键不是资金量，是认知</b>——"相对于高认知来说的低认知资金"才是对手盘的定义。</p>
+  <p>抄底摸顶为什么是低认知？因为它用<b>价格位置</b>（跌多了/涨多了）代替<b>逻辑/预期</b>做决策，正是 L05"从表象反推因果"、L19"极端印象指导操作"的体现。</p>
+
+  <h2><span class="tag p2">三</span>盈亏同源：认知最低者承担最大亏钱效应</h2>
+  <p>豆子的关键句：<b>"认知最低的人来承担最大的亏钱效应"</b>——这也是盈亏同源导致的。低认知资金在赚钱效应期追高/抄底摸顶赚小钱，但在亏钱效应释放期承担最大回撤（接错刀/站山顶）。</p>
+  <div class="formula">认知-收益分布（示意）：
+高认知：赚预期差（早段+主升），亏钱效应期已离场 → 净超额
+低认知：赚尾段小钱（追高/摸顶），亏钱效应期接最大刀 → 净大亏
+<b>超额收益 = 低认知者的亏钱效应转移而来</b>（L02/L04）</div>
+
+  <h2><span class="tag p2">四</span>为什么 A 股超额难度比美股低</h2>
+  <p>豆子结论：<b>"A 股获得超额收益的难度是远比美股低的原因"</b>——因为 A 股散户占比高、低认知资金多，预期差机会多、对手盘弱；美股机构主导、对手盘认知高，超额难赚。</p>
+  <p><b>我的解读</b>：这和 L12"对手盘认知越低越好赚"同源。市场结构决定超额难度：散户多的市场=低认知对手盘多=预期差肥；机构多的市场=对手盘强=超额薄。<b>你在 A 股赚的超额，很大一部分是散户认知差的转移。</b></p>
+
+  <h2><span class="tag p2">五</span>做预期差的目的：赚低认知资金，而非抄底摸顶</h2>
+  <p>澄清目的：<b>"这个事情就是我们做预期差的目的"</b>——赚低认知资金的钱，<b>不是</b>自己去抄底摸顶。散户抄底摸顶是低认知行为；你做预期差是<b>利用</b>他们的低认知（在他们追高时卖给他们、在他们恐慌割肉时买他们的筹码），方向相反。</p>
+  <p><b>我的衔接</b>：这正是 L04"超预期=高认知足迹"的操作面——当散户极端印象（L19）驱动追高/恐慌时，就是高认知者的预期差机会。</p>
+
+  <h2><span class="tag p2">六</span>落地：把散户行为当对手盘信号</h2>
+  <ol>
+    <li><b>识别低认知行为</b>：追高/抄底摸顶/极端印象/只收集佐证（L19）=对手盘在场的信号。</li>
+    <li><b>反向利用</b>：散户狂热追高→考虑兑现（卖给他们）；散户恐慌割肉→考虑低吸（买他们筹码）。</li>
+    <li><b>不把自己变成散户</b>：用逻辑/预期决策（L03/L10），不用价格位置/极端印象。</li>
+    <li><b>认清利润来源</b>：我的超额=低认知者的认知差转移（L12 对手盘档案）。</li>
+  </ol>
+
+  <h2><span class="tag p4">七</span>可视化件：对手盘认知检测器</h2>
+  <p class="small">选一个行为，判断是高认知还是低认知（对手盘）。</p>
+  <div class="demo">
+    <h4>对手盘认知检测器</h4>
+    <div class="btns" id="btns">
+      <button data-k="a">跌多了去抄底</button>
+      <button data-k="b">涨多了去追高</button>
+      <button data-k="c">买前写逻辑/预期</button>
+      <button data-k="d">散户恐慌时低吸</button>
+      <button data-k="e">散户狂热时兑现</button>
+    </div>
+    <div class="out" id="out">👆 点一个行为，看认知属性与含义。</div>
+  </div>
+  <script>
+    var V={
+      a:'<b>低认知（对手盘）</b>：用价格位置代替逻辑=抄底摸顶；亏钱效应期接最大刀。',
+      b:'<b>低认知（对手盘）</b>：极端印象"能赚大钱"驱动追高；站山顶承担最大亏钱效应。',
+      c:'<b>高认知</b>：逻辑/预期在动作前（L03/L10），可证伪；赚预期差的一侧。',
+      d:'<b>高认知</b>：利用散户恐慌（低认知）低吸他们的筹码=赚认知差。',
+      e:'<b>高认知</b>：散户狂热追高时兑现卖给他们=赚认知差；不吃鱼尾（L18）。'
+    };
+    var b=document.querySelectorAll('#btns button');
+    b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');document.getElementById('out').innerHTML=V[x.getAttribute('data-k')];});});
+  </script>
+
+  <h2><span class="tag p4">八</span>真实案例：认知差的两边</h2>
+  <p class="small">公开现象（约数）。</p>
+  <div class="card"><b>924 散户追高 vs 高认知兑现</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：924 行情散户蜂拥追高（低认知），高认知资金在狂热中兑现；随后退潮散户站山顶承担最大回撤。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：认知最低者承担最大亏钱效应；超额=认知差转移。</p></div>
+  <div class="card"><b>A 股 vs 美股的超额难度</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：A 股散户交易占比高、机构化程度低于美股；散户行为（追涨杀跌/抄底摸顶）提供大量预期差；美股机构主导超额难赚。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：市场结构决定超额难度；对手盘认知越低越好赚（L12）。</p></div>
+  <div class="card"><b>抄底摸顶者的尾部代价</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：庄股闪崩（仁东控股）中"跌多了去抄"者接飞刀，14 连跌停损失 70%+。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：抄底摸顶=低认知；便宜还有更便宜（L16）。</p></div>
+
+  <h2><span class="tag p3">九</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L20 · 卡 1：做预期差的目的？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>赚低认知资金的钱</b>，不是自己抄底摸顶。对手盘=相对高认知的低认知资金（不看资金量看认知）。→ 追问：我的超额来自谁的认知差？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L20 · 卡 2：散户典型行为？谁承担最大亏钱效应？<span class="hint">点击翻面</span></div>
+    <div class="back">抄底摸顶/追高/极端印象；<b>认知最低的人承担最大亏钱效应</b>（盈亏同源）。→ 追问：我最近有没有抄底摸顶/追高？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L20 · 卡 3：为什么 A 股超额比美股容易？<span class="hint">点击翻面</span></div>
+    <div class="back">A 股散户/低认知资金多→预期差机会多、对手盘弱；美股机构主导对手盘强→超额难。→ 追问：我在利用散户认知差还是自己当散户？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我最近一笔盈利，对手盘是谁？他的低认知行为是什么？</li>
+      <li>我有没有"抄底摸顶/追高"的时刻？那是低认知行为吗？</li>
+      <li>散户狂热/恐慌时，我在做什么？是反向利用还是跟着做？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">十</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L20」，重点考你："预期差赚谁的钱？"、"为什么认知最低者亏最多？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：某股连跌后散户论坛一片"抄底"声，朋友也想抄。用本课分析并给建议。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">"跌多了去抄"=低认知抄底摸顶；便宜还有更便宜；应看逻辑/预期而非价格位置；若散户恐慌割肉且逻辑未坏才是高认知低吸机会。评分点：识别低认知行为、认知最低者亏最多、逻辑vs价格位置、反向利用条件。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写"对手盘信号清单"（追高/抄底摸顶/极端印象/恐慌）＋对应的反向利用规则＋"不把自己变散户"检查单。</p>
+  </div>
+
+  <h2><span class="tag p3">十一</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>对手盘溯源</b>：最近 3 笔盈利，标注对手盘的低认知行为。</li>
+    <li><b>散户行为自查</b>：列出自己近期的抄底摸顶/追高时刻。</li>
+    <li><b>信号清单</b>：写对手盘信号＋反向利用规则。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 做预期差的目的？
+    <details><summary>答案</summary><div class="ans">赚低认知资金的钱，非自己抄底摸顶。</div></details></div>
+  <div class="q">Q2. 对手盘按什么定义？
+    <details><summary>答案</summary><div class="ans">认知（相对高认知的低认知资金），不是资金量。</div></details></div>
+  <div class="q">Q3. 散户典型行为？
+    <details><summary>答案</summary><div class="ans">抄底摸顶/追高/极端印象指导操作。</div></details></div>
+  <div class="q">Q4. 谁承担最大亏钱效应？
+    <details><summary>答案</summary><div class="ans">认知最低的人（盈亏同源）。</div></details></div>
+  <div class="q">Q5. 为什么 A 股超额比美股容易？
+    <details><summary>答案</summary><div class="ans">散户/低认知资金多→预期差多、对手盘弱。</div></details></div>
+  <div class="q">Q6. 抄底摸顶为什么低认知？
+    <details><summary>答案</summary><div class="ans">用价格位置代替逻辑/预期（L05 表象反推因果）。</div></details></div>
+  <div class="q">Q7. 高认知如何利用散户？
+    <details><summary>答案</summary><div class="ans">散户狂热追高时兑现、恐慌割肉时低吸（反向）。</div></details></div>
+  <div class="q">Q8. 本课与 L04/L12 的关系？
+    <details><summary>答案</summary><div class="ans">L04 预期差/认知梯度的操作面；L12 对手盘认知越低越好赚的散户版。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>预期差=赚低认知资金的钱。</li>
+    <li>对手盘看认知不看资金量。</li>
+    <li>散户行为=抄底摸顶/追高/极端印象。</li>
+    <li>认知最低者承担最大亏钱效应。</li>
+    <li>A 股超额比美股容易（散户多）。</li>
+    <li>用逻辑/预期，不用价格位置。</li>
+    <li>散户狂热兑现、恐慌低吸（反向）。</li>
+    <li>不把自己变成散户。</li>
+    <li>超额=认知差转移。</li>
+    <li>便宜还有更便宜。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L21）：身边统计学误区——幸存者偏差</b>（<a href="https://www.bilibili.com/video/BV1dEuv6JEbd">BV1dEuv6JEbd</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。案例为公开现象约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
