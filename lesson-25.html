@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L25 量化市场里还有人的位置吗</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="" href="lesson-19.html">L19 因果倒置</a><a class="" href="lesson-20.html">L20 预期差散户</a><a class="" href="lesson-21.html">L21 幸存者偏差</a><a class="" href="lesson-22.html">L22 实盘大赛</a><a class="" href="lesson-23.html">L23 知识付费</a><a class="" href="lesson-24.html">L24 不依赖AI</a><a class="cur" href="lesson-25.html">L25 量化与人</a><a class="" href="final-review.html">结课复习</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:70px}
+  .demo .out b{color:#f6ad55}
+  .demo .pool{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+  .demo .stk{width:38px;text-align:center;font-size:10px;color:#a0aec0}
+  .demo .bar{height:52px;display:flex;align-items:flex-end;justify-content:center}
+  .demo .bar i{display:block;width:20px;background:#4a5568;border-radius:2px 2px 0 0}
+  .demo .stk.pick .bar i{background:#f6ad55}
+  .demo .stk.pick{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L24 已讲 · <b>L25 量化与人（本课·收官）</b></span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a> ｜ <a href="lesson-25.html">本课</a></span>
+  </div>
+
+  <h1>第二十五课（收官）：量化市场里，还有人的位置吗？</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L25 ｜ 模块四 认知·心智 · 全课收官 ｜ 源自原视频《在量化和程序存在的市场中，还有人的位置吗？有关人性的分析还有必要吗》（5:06，<a href="https://www.bilibili.com/video/BV1WK1pB2EPL">BV1WK1pB2EPL</a>）｜ <b>本讲义是消化后的讲解</b> ｜ 2026-12-14</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>量化和程序再多，人性分析也不会失效——因为量化本身，就是人用历史数据写出来的、完全符合人性的东西。</b>有人问豆子："你的理论都跟人性相关，那市场全是程序了，是不是没人性了、理论是不是有瑕疵？"他的回答是<b>不是</b>：更成熟、量化更多的市场，表现照样符合人性规律；而且从根上讲，<b>一切策略（散户追涨、价值回归、量化）本质都是"历史数据的类比"</b>，量化也没逃出人性，还带着<b>盈亏同源</b>和<b>未来函数</b>两块软肋。</p>
+    <p style="margin:6px 0 0">这是全课收官：把 L02 盈亏同源、L04/L20 预期差、L19 人性、L21 样本偏差、L24 AI，全部收束到一句话——<b>市场由人定价，人性持续有效，人的判断永远有位置。</b></p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 692" role="img" aria-labelledby="l25-tree-tree-title l25-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l25-tree-tree-title">L25 量化与人知识树</title>
+    <desc id="l25-tree-tree-desc">量化市场里人的位置的完整层级：疑问、市场证据、历史类比、顺人性、人的位置，含三条关联。</desc>
+    <defs>
+      <marker id="l25-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 148 289 C 224 289 224 47 300 47" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 47 C 478 47 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 47 C 478 47 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 289 C 224 289 224 135 300 135" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 135 C 478 135 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 135 C 478 135 478 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 289 C 224 289 224 245 300 245" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 245 C 478 245 478 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 245 C 478 245 478 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 245 C 478 245 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 289 C 224 289 224 377 300 377" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 377 C 478 377 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 377 C 478 377 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 377 C 478 377 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 289 C 224 289 224 509 300 509" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 509 C 478 509 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 509 C 478 509 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 509 C 478 509 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 245 C 466 245 466 135 396 135" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l25-tree-arr)"/>
+    <path d="M 396 370 C 466 370 466 47 396 47" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l25-tree-arr)"/>
+    <path d="M 396 509 C 466 509 466 384 396 384" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l25-tree-arr)"/>
+    <rect x="560" y="8" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">人性理论过时吗</text>
+    <rect x="560" y="52" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">量化没人性吗</text>
+    <rect x="300" y="30" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="52" font-size="13" font-weight="600" fill="#1a202c">疑问</text>
+    <rect x="560" y="96" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">量化多市场仍符合</text>
+    <rect x="560" y="140" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">人性规律持续</text>
+    <rect x="300" y="118" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="140" font-size="13" font-weight="600" fill="#1a202c">市场证据</text>
+    <rect x="560" y="184" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">散户追短历史</text>
+    <rect x="560" y="228" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">价值回归长历史</text>
+    <rect x="560" y="272" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">量化也是人写的</text>
+    <rect x="300" y="228" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="250" font-size="13" font-weight="600" fill="#1a202c">历史类比</text>
+    <rect x="560" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">追盈利周期</text>
+    <rect x="560" y="360" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">砍亏损周期</text>
+    <rect x="560" y="404" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">新指数=未来函数</text>
+    <rect x="300" y="360" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="382" font-size="13" font-weight="600" fill="#1a202c">顺人性</text>
+    <rect x="560" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">找预期差</text>
+    <rect x="560" y="492" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">判周期位置</text>
+    <rect x="560" y="536" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">定规则与风险</text>
+    <rect x="300" y="492" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="514" font-size="13" font-weight="600" fill="#1a202c">人的位置</text>
+    <rect x="24" y="259" width="124" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="285" font-size="15" font-weight="600" fill="#1a202c">L25 量化与人</text>
+    <text x="38" y="305" font-size="11" fill="#4a5568">交易终究由人定价</text>
+    <circle cx="392" cy="34" r="8" fill="#2b6cb0"/>
+    <text x="392" y="38" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="392" cy="122" r="8" fill="#2b6cb0"/>
+    <text x="392" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="232" r="8" fill="#2b6cb0"/>
+    <text x="392" y="236" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="364" r="8" fill="#2b6cb0"/>
+    <text x="392" y="368" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="496" r="8" fill="#2b6cb0"/>
+    <text x="392" y="500" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="588" x2="1014" y2="588" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="604" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="604" font-size="12" fill="#4a5568">① 一切策略是人写的历史类比，量化不脱人性</text>
+    <text x="86" y="626" font-size="12" fill="#4a5568">② 盈亏同源+未来函数是量化的软肋</text>
+    <text x="86" y="648" font-size="12" fill="#4a5568">③ 人的位置=预期差·周期·规则，机器替不了</text>
+  </svg>
+  </div>
+  <h2><span class="tag p1">一</span>问题：程序时代，人性理论过时了吗？</h2>
+  <p>先把问题摆清楚。比较了解豆子的人知道，他的交易理论<b>都跟人性相关</b>。于是自然有人问：现在程序、量化越来越多，市场里是不是<b>就没有人性了</b>？那套讲人性的理论是不是<b>很有瑕疵、要作废</b>了？</p>
+  <div class="formula">豆子的回答：<b>不是。</b><br>① 市场观察上：更成熟、量化/程序/对冲交易更多的市场，<b>表现完全符合我的理论</b>。<br>② 理论上：程序/量化<b>不改变人性分析的有效性</b>——下面从头推给你看。</div>
+
+  <h2><span class="tag p2">二</span>证据先行：量化越多的市场，人性规律照样成立</h2>
+  <p>豆子先给观察证据：那些<b>量化占比更高、程序交易更普遍、对冲更发达</b>的成熟市场，走势和人性的关系<b>并没有变</b>——贪婪恐惧、追涨杀跌、盈亏同源的周期，照样上演。如果量化真能消灭人性，这些市场早该"变得不一样"，但它们没有。这是第一条底气：<b>现实先证明，理论没被证伪。</b>接着他从根上讲为什么。</p>
+
+  <h2><span class="tag p3">三</span>理论一：一切策略，本质都是"历史数据的类比"</h2>
+  <p>问一个更根本的问题：<b>程序/量化策略是怎么产生的？</b>答案很朴素——<b>它是人写的</b>，不是凭空涌现的。而人写策略靠什么？<b>历史数据。</b>看两类人怎么写：</p>
+  <table>
+    <tr><th>类型</th><th>依据的"历史"</th><th>人性面</th></tr>
+    <tr><td><b>散户：追涨</b></td><td>靠"当下表现好"这种<b>短期历史</b>——它前一段表现更好，所以我参与。<b>散户不太去看更长久的历史</b>（太长、难总结）。</td><td>追涨杀跌，图快、图确定</td></tr>
+    <tr><td><b>价值投资者</b></td><td>靠"在相似的东西上做<b>价值回归</b>会有超额"这种<b>长期历史</b>——道理上赚钱，也就是<b>在历史数据上赚钱</b>。</td><td>耐心、逆向、要安全边际</td></tr>
+  </table>
+  <div class="formula">所以：<b>人任何思考模式的本质，都是历史数据的类比。</b><br>因为人脑的思考方式本身就是类比（L19 人性系列讲过）。<br>→ 既然人都靠历史类比，<b>人写的量化，自然也靠历史数据。</b></div>
+
+  <h2><span class="tag p1">四</span>理论二：量化也是人写的，也顺人性</h2>
+  <p>人写的量化程序，按历史数据来，无非两种，<b>恰好对应两类人性的镜像</b>：</p>
+  <ol>
+    <li><b>"追当下表现"型</b>：就是最近表现好的量化策略。你会看到这种基金近期表现好、<b>申购份额上涨</b>，形成一种<b>类似追涨的累积</b>——这和散户追涨是同一个心理结构，很正常。</li>
+    <li><b>"抄底同源亏损区"型</b>：像价值投资/抄底的人——当下实盘表现不好，但它所依赖的赚钱效应<b>过往规律还没有变</b>，现在正处在<b>盈亏同源的亏损区间</b>，于是持续操作。这和抄底是一个道理。</li>
+  </ol>
+  <div class="card warn">
+    <b>最扎心的一点</b>：现实中你要实盘一个量化策略时，<b>会倾向于实盘"当下处于亏损周期"的吗？不会。</b>你也会倾向于实盘<b>当下处于盈利周期</b>的——<b>决定"什么时候启用/停用一个量化策略"的，还是人，还是人性。</b>所以哪怕策略是机械的，策略的<b>开关</b>掌握在人性手里。
+  </div>
+
+  <h2><span class="tag p2">五</span>理论三：盈亏同源，对量化同样成立</h2>
+  <p>豆子顺手给不是粉丝的人补了<b>盈亏同源</b>（L02）的定义，然后用它一刀切开量化的神话：</p>
+  <div class="formula">赚钱效应的产生，必然伴随亏损；超额赚钱效应，<b>必然伴随超额的亏钱效应</b>。<br>→ 量化也一样：<b>现在有超额赚钱效应，未来就会有超额亏钱效应。</b></div>
+  <p>他还给了一个极经典的例子——<b>"新指数"是未来函数</b>：</p>
+  <div class="card note">
+    <b>新指数为什么"回看总是赢"？</b>因为新指数的编制，<b>本身就是事后挑出来的</b>——它已经知道哪些标的历史上表现好，才把它们编成一个新指数。这叫<b>未来函数（look-ahead）</b>：用"已经知道结果"的数据去回测，当然漂亮得要命。量化的"漂亮回测"很多时候也是同一个病：<b>它不是预测能力强，而是偷看了答案。</b>（L05 说的"回测好≠未来好"、L21 的幸存者偏差，在这里合流。）
+  </div>
+
+  <div class="demo">
+    <h4>交互 · "新指数"的未来函数：为什么事后挑的指数永远漂亮</h4>
+    <p class="small" style="color:#a0aec0;margin:4px 0">下面 24 只是同一池子里<b>随机</b>的股票（没有谁真的更强）。我们模拟它们的"历史涨幅"，然后<b>事后挑涨幅前 6 只</b>编成一个"聪明指数"。</p>
+    <div class="pool" id="pool"></div>
+    <div class="btns"><button onclick="mk()">重新生成池子并挑"聪明指数"</button></div>
+    <div class="out" id="idxOut"></div>
+  </div>
+  <script>
+  (function(){
+    function mk(){
+      var n=24,arr=[];
+      for(var i=0;i<n;i++){arr.push(Math.round((Math.random()*140-40)));} // -40%..+100%
+      var sorted=arr.slice().sort(function(a,b){return b-a;});
+      var cut=sorted[5];
+      var pool=document.getElementById('pool');pool.innerHTML='';
+      var max=Math.max.apply(null,arr.map(Math.abs));
+      arr.forEach(function(v,i){
+        var pick=v>=cut;
+        var d=document.createElement('div');d.className='stk'+(pick?' pick':'');
+        var h=Math.max(4,Math.round(Math.abs(v)/max*46));
+        d.innerHTML='<div class="bar"><i style="height:'+h+'px;background:'+(v>=0?'#48bb78':'#fc8181')+'"></i></div>'+(v>0?'+':'')+v+'%';
+        pool.appendChild(d);
+      });
+      var all=arr.reduce(function(a,b){return a+b;},0)/arr.length;
+      var top=sorted.slice(0,6).reduce(function(a,b){return a+b;},0)/6;
+      document.getElementById('idxOut').innerHTML=
+        '全池 24 只平均涨幅：<b>'+all.toFixed(1)+'%</b><br>'+
+        '"聪明指数"（事后挑的前 6 只，金色）平均涨幅：<b>'+top.toFixed(1)+'%</b><br><br>'+
+        '看到了吗？<b>池子是纯随机的</b>，但只要你"事后挑前 6 名"组成指数，它看起来就像个印钞机。'+
+        '这不是选股能力，是<b>未来函数＋幸存者偏差</b>——你已经知道了答案再去挑题。'+
+        '新指数、漂亮回测、晒单排行榜，多半是同一个魔术。<br>'+
+        '<span class="small" style="color:#a0aec0">所以别被"回测年化 XX%"骗了：先问它有没有偷看答案。</span>';
+    }
+    window.mk=mk;mk();
+  })();
+  </script>
+
+  <h2><span class="tag p3">六</span>结论：交易由人参与、市场由人定价——人的位置在哪？</h2>
+  <p>把三条理论收口：</p>
+  <div class="formula">策略是人写的 → 依据是历史数据 → 本质是人性/历史的类比<br>策略的启停也是人按盈亏周期决定的 → 顺人性<br>→ <b>量化也完全符合人性，毕竟它在人在操作。</b><br>→ 交易由人参与，<b>市场由人定价</b>，人性持续有效，<b>必然有它的合理性。</b></div>
+  <p>那么"人"的位置到底在哪？不是去和机器比算力、比纪律——那是它的主场。人的位置在<b>机器做不到、或不擅长的地方</b>：</p>
+  <table>
+    <tr><th>量化更擅长</th><th>人的位置（不可替代）</th></tr>
+    <tr><td>海量数据、纪律执行、分散、速度、可回测的统计规律</td><td><b>找预期差</b>：判断"大家还没意识到的好"（L04/L20）</td></tr>
+    <tr><td>把已知的人性规律（追涨、价值回归）机械化</td><td><b>判断周期位置</b>：现在处在赚钱效应还是亏钱效应的哪一段（L02/L07）</td></tr>
+    <tr><td>在历史样本内的稳定提取</td><td><b>应对样本外的拐点</b>：极端情绪、政策突变、结构性断裂</td></tr>
+    <tr><td>给定规则的执行</td><td><b>定规则本身</b>：仓位、风险预算、模式选择、何时不参与（L01/L10/L17）</td></tr>
+  </table>
+  <div class="card good">
+    <b>一句话总结全课</b>：量化把"人性的历史规律"变成了机器，但它变不出"未来的预期差"，也管不住"周期的拐点"，更不会替你决定"该不该下场"。<b>机器的地板是人的天花板之上——但天花板之上的那部分，永远留给懂人性的你。</b>
+  </div>
+
+  <h2><span class="tag p2">七</span>真实案例</h2>
+  <div class="card">
+    <b>案例 1 · 新指数与"未来函数"（本课原案）</b>
+    <p style="margin:6px 0 0"><b>事实</b>：豆子指出新指数编制是事后行为——先看谁历史上表现好，再编成指数，所以回看永远漂亮，本质是未来函数。很多量化"漂亮回测"同理：用已知结果回测，不是预测力强，是偷看了答案。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：盈亏同源＋未来函数＋幸存者偏差合流；回测好≠未来好（L05）。</p>
+  </div>
+  <div class="card">
+    <b>案例 2 · 2024 年初小微盘量化危机</b>
+    <p style="margin:6px 0 0"><b>事实</b>：2024 年 1–2 月小微盘流动性踩踏，中证 2000 等急挫，大量量化产品集中回撤（部分 DMA 杠杆产品爆仓）。很多"历史表现极好"的模型，在同源风险暴露下同时失效。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：量化也有盈亏同源——超额来自小微盘暴露，危机时同一暴露反向结算；历史好不代表未来好。</p>
+  </div>
+  <div class="card">
+    <b>案例 3 · 美股：量化主导，人性照旧</b>
+    <p style="margin:6px 0 0"><b>事实</b>：美股量化/程序化交易占比长期过半，但 2021 年 GME 散户逼空、2022 年成长股泡沫破裂、2020 年 3 月流动性恐慌，人性规律（贪婪、恐惧、拥挤、踩踏）一样不少。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：量化越多的市场表现照样符合人性理论——这是豆子"市场观察"证据的现实注脚。</p>
+  </div>
+  <div class="card">
+    <b>案例 4 · 量化基金的"冠军魔咒"</b>
+    <p style="margin:6px 0 0"><b>事实</b>：不少年度业绩冠军的量化/主观产品，次年因风格暴露反转、规模膨胀、因子拥挤而大幅回撤。这正对应"超额赚钱效应→未来超额亏钱效应"。</p>
+    <p style="margin:4px 0 0"><b>对应知识点</b>：盈亏同源对量化同样成立；策略的启停时机本质上仍由人的择时（追盈利周期、砍亏损周期）决定。</p>
+  </div>
+
+  <h2><span class="tag p3">八</span>复习巩固（点击翻转）</h2>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">① 豆子对"程序时代人性理论过时"的回答与两条依据？</div><div class="back">不是过时。①市场观察：量化越多的成熟市场表现仍符合人性规律；②理论：量化是人写的、依据历史数据，本质仍是人性/历史的类比。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">② 为什么说"一切策略本质都是历史数据的类比"？</div><div class="back">散户追涨=靠短期历史（当下表现好）；价值投资=靠长期历史（价值回归）；人脑思考方式就是类比，所以人写的量化也靠历史数据。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">③ 量化为什么"也顺人性"？</div><div class="back">策略由人在两种模式间选择：追当下盈利型（类似追涨）、抄底同源亏损型；且实盘启停时人总倾向盈利周期、砍亏损周期——开关在人手里，还是人性。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">④ "新指数"为什么是未来函数？</div><div class="back">新指数是事后挑历史表现好的标的编成的，回看当然漂亮——用已知答案回测。很多量化漂亮回测同病，不是预测强，是偷看答案。</div></div>
+  <div class="flash" onclick="this.classList.toggle('open')"><span class="hint">点击翻面</span><div class="front">⑤ 人的位置到底在哪？</div><div class="back">不跟机器比算力/纪律，而在：找预期差、判断周期位置、应对样本外拐点、定规则（仓位/风险/模式/何时不参与）。市场由人定价，这部分永远留给人。</div></div>
+
+  <h2><span class="tag p1">九</span>内化掌握（三关 · 全课收官关）</h2>
+  <div class="q"><b>第一关 · 融合</b>：用本课的逻辑，把"量化/程序"重新解释回你学过的三课（盈亏同源 L02、预期差 L04/L20、幸存者偏差 L21）。<div class="ans">过关标准：能各写一句——量化有同源周期；量化反映共识故反预期差；新指数是幸存者偏差＋未来函数。三句串起来，说明"机器只是把人性规律机械化"。</div></div>
+  <div class="q"><b>第二关 · 定位</b>：写出你当前最该做的"人的活"是哪一件（找预期差/判周期/定规则/应对拐点），以及你最近一次把它交给"机器或别人"的教训。<div class="ans">过关标准：具体到动作与教训。多数人的答案是"定规则/仓位管理"没做好，却去追"选股神技"。</div></div>
+  <div class="q"><b>第三关 · 费曼（结课）</b>：向一个坚信"量化迟早消灭散户"的朋友，讲清"为什么人性分析不但没失效，反而是理解量化的钥匙"。<div class="ans">过关标准：讲清"量化是人写的历史类比＋启停顺人性＋有未来函数软肋"，落到"市场由人定价，人的判断永远有位置"。回「我讲给你听 L25」收尾。</div></div>
+
+  <h2><span class="tag p4">十</span>作业与自测</h2>
+  <p><b>作业（结课作业）</b>：写一份 300 字的"我的交易宪法"：①我的模式是什么、赚谁的钱（预期差/低认知资金）；②我的盈亏同源风险是什么、何时该停（周期判断）；③我的三条硬规则（仓位/止损/不参与）。写完存下来，三个月后回来对照。</p>
+  <details><summary>自测 1 · 量化策略都是机械的，为什么还说它"符合人性"？</summary><div class="ans">两层：①策略依据的历史数据是人性的记录（追涨、价值回归都是人的行为模式）；②策略的启用/停用由人按盈亏周期决定（追盈利、砍亏损）。机械的是执行，来源和开关都是人性。</div></details>
+  <details><summary>自测 2 · 既然量化有"未来函数"，是不是所有量化都不可信？</summary><div class="ans">不是。问题不在量化本身，在"偷看答案"的回测方法。严谨的量化做样本外检验、滚动回测、成本核算，能规避大部分未来函数；不可信的是"只给你看漂亮回测"的营销型量化。</div></details>
+  <details><summary>自测 3 · 人的位置会不会最终被 AI 全占掉？请用本课逻辑回答。</summary><div class="ans">本课逻辑：AI/量化是"历史规律的机械化＋检索"，越强越只能在"已知规律内"工作；而超额来自预期差、拐点、规则设定这些"样本外"的东西。只要市场由人定价、人性有周期，这些位置就留给懂人性的人。AI 会压缩平庸者的空间，但放大"会判断的人"的优势（呼应 L24）。</div></details>
+
+  <h2><span class="tag p2">速查</span>本课速查卡</h2>
+  <ul class="cheat">
+    <li><b>核心回答</b>：量化再多，人性分析不失效</li>
+    <li><b>证据</b>：量化越多的成熟市场，人性规律照样成立</li>
+    <li><b>策略本质</b>：都是历史数据的类比（人脑=类比）</li>
+    <li><b>量化也是人写的</b>：追当下盈利型／抄底同源型</li>
+    <li><b>开关在人</b>：实盘倾向盈利周期、砍亏损周期</li>
+    <li><b>盈亏同源</b>：超额赚→未来超额亏，量化同理</li>
+    <li><b>未来函数</b>：新指数/漂亮回测=事后挑答案</li>
+    <li><b>人的位置</b>：预期差／周期位置／样本外拐点／定规则</li>
+    <li><b>收官一句</b>：市场由人定价，人性持续有效</li>
+  </ul>
+
+  <div class="next">
+    <b>全课完结 · L01–L25 已讲完</b>：从本金保护、盈亏同源、交易模式，一路到认知、人性、AI 与量化——你已经拿到了完整的一套框架。回到 <a href="index.html">课程主页</a> 看「结课总复习」，按模块把 25 讲串成一张网；之后随时可以「重讲 Lxx」或直接提问。
+  </div>
+</div>
+</body>
+</html>
