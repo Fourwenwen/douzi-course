@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 如何应对大幅亏损的股票</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="cur" href="lesson-17.html">L17 大亏应对</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L16 已讲 · <b>L17 大亏应对（本课）</b> · L18 买与卖 · L19 因果倒置 · L20 预期差 · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第十七课：如何应对大幅亏损的股票——割掉，然后做下一笔</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L17 ｜ 模块四 认知·心智 ｜ 源自原视频《如何应对大幅亏损的股票》（4:35，<a href="https://www.bilibili.com/video/BV1jghAzwE71">BV1jghAzwE71</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-06</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>遇到浮亏特别大的单子（炸板站山顶），正确动作是割掉、然后直接做下一个交易——让自己立刻冷静下来。</b>如果割了还绝望、还怕它拉回来，那代表你的交易逻辑就不对。</p>
+    <p style="margin:6px 0 0">这课处理的是"大亏那一刻"的心理与动作：割不下手→卖了瞎想→绝望→怕拉回来，是一条情绪链；斩断它的办法不是"想开点"，而是<b>用下一笔交易把注意力切走</b>，并用正确的交易逻辑让大亏只是"一笔"而非"全部"。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 824" role="img" aria-labelledby="l17-tree-tree-title l17-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l17-tree-tree-title">L17 大亏应对知识树</title>
+    <desc id="l17-tree-tree-desc">应对大幅亏损的完整层级：场景、情绪链、正确动作、绝望=逻辑不对、T+1vsT0、四步流程，含三条关联。</desc>
+    <defs>
+      <marker id="l17-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 152 355 C 226 355 226 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 355 C 226 355 226 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 201 C 478 201 478 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 478 201 478 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 355 C 226 355 226 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 355 C 226 355 226 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 412 465 C 486 465 486 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 412 465 C 486 465 486 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 412 465 C 486 465 486 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 152 355 C 226 355 226 619 300 619" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 619 C 478 619 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 619 C 478 619 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 619 C 478 619 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 619 C 478 619 478 685 560 685" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 201 C 466 201 466 326 396 326" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l17-tree-arr)"/>
+    <path d="M 412 465 C 482 465 466 612 396 612" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l17-tree-arr)"/>
+    <path d="M 396 340 C 466 340 466 626 396 626" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l17-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">浮亏特别大</text>
+    <rect x="560" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">炸板站山顶</text>
+    <rect x="560" y="96" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">一次性大冲击</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">场景</text>
+    <rect x="560" y="140" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">割不下手</text>
+    <rect x="560" y="184" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">卖了瞎想</text>
+    <rect x="560" y="228" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">注意力停在亏损上</text>
+    <rect x="300" y="184" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">情绪链</text>
+    <rect x="560" y="272" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">割</text>
+    <rect x="560" y="316" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">直接下一笔模式内</text>
+    <rect x="560" y="360" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">立刻冷静</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">正确动作</text>
+    <rect x="560" y="404" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">一笔=全部的错觉</text>
+    <rect x="560" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">仓位过重</text>
+    <rect x="560" y="492" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">修逻辑不修心情</text>
+    <rect x="300" y="448" width="112" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">绝望=逻辑不对</text>
+    <rect x="560" y="536" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">认（分类）</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">割（预案）</text>
+    <rect x="560" y="624" width="132" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">切（下一笔/空仓）</text>
+    <rect x="560" y="668" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="690" font-size="12" font-weight="600" fill="#1a202c">修（逻辑）</text>
+    <rect x="300" y="602" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="624" font-size="13" font-weight="600" fill="#1a202c">四步流程</text>
+    <rect x="24" y="325" width="128" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="351" font-size="15" font-weight="600" fill="#1a202c">L17 大亏应对</text>
+    <text x="38" y="371" font-size="11" fill="#4a5568">割掉，然后做下一笔</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="392" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="392" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="408" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="408" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="606" r="8" fill="#2b6cb0"/>
+    <text x="392" y="610" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="720" x2="1014" y2="720" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="736" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">① 用下一笔切断情绪链</text>
+    <text x="86" y="758" font-size="12" fill="#4a5568">② 绝望暴露逻辑缺陷，靠四步的修解决</text>
+    <text x="86" y="780" font-size="12" fill="#4a5568">③ 正确动作纳入四步流程</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>场景：浮亏特别大的单子</h2>
+  <p>豆子举的典型场景：<b>打板当天板就炸了，"站在最山顶了"</b>——浮亏特别大。这是短线最痛的时刻：买在涨停、当天炸板回落，一天浮亏十几个点。</p>
+  <p>这种单子的特点是<b>亏损集中、情绪冲击强</b>，容易让人"割不下去手"。它不是平台期的小磨损（L16），而是一次性大冲击，需要单独的处理流程。</p>
+
+  <h2><span class="tag p1">二</span>割不下手→卖了瞎想：情绪链</h2>
+  <p>豆子的观察：<b>很多人割不下去手</b>；而<b>"卖了之后你就会搁那想"</b>——后悔、幻想拉回来、反复刷账户。这是一条情绪链：大亏→不舍得割→割了瞎想→更焦虑→动作变形。</p>
+  <p>关键洞察：<b>瞎想是因为注意力还停在那笔亏损上</b>。只要还在"想它"，情绪就持续供电。斩断供电的办法不是压抑想法，而是<b>把注意力切到下一笔交易</b>。</p>
+
+  <h2><span class="tag p2">三</span>正确动作：卖了，直接下一个交易</h2>
+  <p>豆子给的解法非常动作化：<b>"你把它卖了之后，直接下一个交易就完事了呗"</b>——"然后你立刻就冷静下来了"。用下一笔（模式内的）交易占据注意力，情绪链自然断电。</p>
+  <p>注意前提：<b>下一笔必须是模式内的、有依据的</b>（L03/L10），不是报复性随手单。"直接下一个交易"指的是回到正常模式执行，不是"马上再赌一把翻本"。</p>
+  <div class="card warn"><b>区分两种"下一笔"</b><p class="small" style="margin:6px 0 0">✓ 模式内下一笔：有信号、有仓位规则→切断情绪、回归系统。<br>✗ 报复性下一笔：为翻本而重仓/追高→把大亏变成连环亏（L01 回本心态）。</p></div>
+
+  <h2><span class="tag p2">四</span>绝望＝交易逻辑不对</h2>
+  <p>豆子点破：<b>"你不能说我是被杀的不行了（绝望了）"</b>——如果一笔大亏让你绝望，<b>"那代表你的交易逻辑就不对"</b>。因为正确的逻辑里，大亏只是分布中的一笔（L02 门票/ L13 同源可预测），不是全部。</p>
+  <p>绝望的根源通常是：① 仓位过重（一笔=身家，L01）；② 把单笔当全部（没有分布观）；③ 没有止损/空仓预案（L06），亏了就不知道怎么办。<b>修逻辑，不是修心情。</b></p>
+
+  <h2><span class="tag p2">五</span>T+1 vs T0：怕日内拉下来是制度焦虑</h2>
+  <p>豆子对比：<b>"如果你怕日内就给你拉下来了"</b>——这是 A 股 T+1 的焦虑（当天买了不能卖，炸板只能眼睁睁看着）。而<b>期货 T0</b> 可以当天止损，没这个问题。但他说<b>"冷静时没有任何区别"</b>——制度只影响"能否当天动作"，不影响"该不该止损"的逻辑；冷静下来，T+1 和 T0 的应对是一样的：该割就割（次日开盘/条件单），不该因制度而绝望。</p>
+  <p><b>我的解读</b>：把"怕拉回来"归因于制度，是给自己不止损找借口。制度是约束，不是逻辑；逻辑对的人，T+1 也会用次日开盘/条件单执行止损，不会绝望。</p>
+
+  <h2><span class="tag p2">六</span>落地：大亏处理四步</h2>
+  <ol>
+    <li><b>认</b>：承认这是一笔大亏（模式内门票 or 模式外违纪，L02 分类）。</li>
+    <li><b>割</b>：按预案执行止损（次日开盘/条件单），不扛单、不幻想。</li>
+    <li><b>切</b>：割完直接做下一笔模式内交易（或空仓冷静，L06），切断情绪链。</li>
+    <li><b>修</b>：若绝望/怕拉回来→修交易逻辑（仓位/分布观/预案），不是修心情。</li>
+  </ol>
+
+  <h2><span class="tag p4">七</span>可视化件：大亏决策器</h2>
+  <p class="small">选一个大亏后的心理状态，看正确动作。</p>
+  <div class="demo">
+    <h4>大亏决策器</h4>
+    <div class="btns" id="btns">
+      <button data-k="a">割不下手，想扛</button>
+      <button data-k="b">割了，反复瞎想</button>
+      <button data-k="c">割了，绝望</button>
+      <button data-k="d">怕日内拉回来（T+1）</button>
+      <button data-k="e">割了，平静</button>
+    </div>
+    <div class="out" id="out">👆 点一个状态，这里显示正确动作与诊断。</div>
+  </div>
+  <script>
+    var V={
+      a:'<b>按预案割。</b>扛单＝把一笔大亏变成无底洞（L01）。炸板站山顶不扛，次日开盘/条件单执行。',
+      b:'<b>切到下一笔模式内交易。</b>瞎想＝注意力还停在亏损上；用下一笔（有依据的）切断情绪链，立刻冷静。',
+      c:'<b>修交易逻辑，不是修心情。</b>绝望＝一笔=全部的错觉；查仓位过重/无分布观/无预案（L01/L02/L06）。',
+      d:'<b>制度是约束不是逻辑。</b>T+1 用次日开盘/条件单止损；冷静时 T+1 与 T0 应对无区别，别拿制度当不止损借口。',
+      e:'<b>正确状态。</b>割完平静＝大亏只是一笔；继续模式内执行或空仓冷静，进入下一循环。'
+    };
+    var b=document.querySelectorAll('#btns button');
+    b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');document.getElementById('out').innerHTML=V[x.getAttribute('data-k')];});});
+  </script>
+
+  <h2><span class="tag p4">八</span>真实案例：割与扛的两种结局</h2>
+  <p class="small">公开事件（约数）。</p>
+  <div class="card"><b>炸板站山顶：割 vs 扛</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：打板炸板当日浮亏 10%+；割者次日止损、损失锁定；扛者遇连续跌停（如庄股闪崩）损失扩大到 50%+。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：大亏要割＋切下一笔；扛单把门票变成无底洞。</p></div>
+  <div class="card"><b>仁东控股 2020：扛单的极端</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：庄股闪崩 14 连跌停，扛单者无法出逃、损失 70%+；早割者损失有限。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：大亏不割的尾部代价；止损预案的价值。</p></div>
+  <div class="card"><b>LTCM：绝望=逻辑不对的机构版</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：杠杆＋不认错，一次同源周期近爆仓；"绝望"源于仓位=身家、无退路。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：绝望＝交易逻辑不对（仓位/分布/预案），修逻辑不修心情。</p></div>
+
+  <h2><span class="tag p3">九</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L17 · 卡 1：大亏后正确动作？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>割掉＋直接做下一笔模式内交易</b>（或空仓冷静），切断情绪链、立刻冷静。不是扛、不是瞎想、不是报复翻本。→ 追问：我上次大亏后做了什么？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L17 · 卡 2：割了还绝望说明什么？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>交易逻辑不对</b>：一笔=全部的错觉；查仓位过重/无分布观/无止损预案。修逻辑不修心情。→ 追问：我的单笔仓位占身家多少？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L17 · 卡 3：怕日内拉回来（T+1）怎么办？<span class="hint">点击翻面</span></div>
+    <div class="back">制度是约束不是逻辑；T+1 用次日开盘/条件单止损。冷静时 T+1 与 T0 应对无区别，别拿制度当不止损借口。→ 追问：我有次日开盘/条件单预案吗？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我最近一次大亏，割了吗？割后是瞎想还是切下一笔？</li>
+      <li>如果一笔亏 20% 我会绝望吗？会的话我的仓位/逻辑哪里不对？</li>
+      <li>我的"大亏四步"（认/割/切/修）写下来了吗？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">十</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L17」，重点考你："割了为什么直接做下一笔？"、"绝望为什么=逻辑不对？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：朋友打板炸板浮亏 15%，说"我不割，等它拉回来；万一明天涨停呢"。用本课分析。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">扛单＋幻想拉回＝情绪链＋无预案；应割（次日开盘/条件单）＋切下一笔模式内或空仓；若绝望查仓位/逻辑。评分点：识别扛单尾部风险、割+切动作、绝望=逻辑不对、T+1 预案、区分报复单。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写下你的"大亏四步"预案（认/割/切/修）＋单笔仓位上限＋次日开盘/条件单止损规则。</p>
+  </div>
+
+  <h2><span class="tag p3">十一</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>大亏复盘</b>：翻最近一次大亏，记录当时动作（割/扛/瞎想/报复），对照四步找差距。</li>
+    <li><b>仓位体检</b>：算单笔最大亏损占身家比例，若会绝望则降仓位。</li>
+    <li><b>四步预案</b>：写认/割/切/修＋次日开盘/条件单规则。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 大亏后正确动作？
+    <details><summary>答案</summary><div class="ans">割＋直接下一笔模式内交易（或空仓冷静），切断情绪链。</div></details></div>
+  <div class="q">Q2. 为什么割了会瞎想？
+    <details><summary>答案</summary><div class="ans">注意力还停在亏损上；用下一笔切走注意力断电。</div></details></div>
+  <div class="q">Q3. 绝望说明什么？
+    <details><summary>答案</summary><div class="ans">交易逻辑不对（一笔=全部/仓位过重/无预案）；修逻辑不修心情。</div></details></div>
+  <div class="q">Q4. "直接下一个交易"的前提？
+    <details><summary>答案</summary><div class="ans">必须是模式内有依据的，不是报复性翻本随手单。</div></details></div>
+  <div class="q">Q5. T+1 怕拉回来怎么办？
+    <details><summary>答案</summary><div class="ans">次日开盘/条件单止损；制度是约束不是逻辑，冷静时与 T0 无区别。</div></details></div>
+  <div class="q">Q6. 扛单的尾部代价？
+    <details><summary>答案</summary><div class="ans">把一笔大亏变无底洞（连续跌停/闪崩无法出逃）。</div></details></div>
+  <div class="q">Q7. 大亏四步？
+    <details><summary>答案</summary><div class="ans">认（分类）→割（预案）→切（下一笔/空仓）→修（逻辑）。</div></details></div>
+  <div class="q">Q8. 本课与 L06 的关系？
+    <details><summary>答案</summary><div class="ans">L06 大亏空仓是模式级暂停；本课是单笔大亏的即时处理＋心理切断，二者互补。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>大亏＝割＋切下一笔，不扛不瞎想。</li>
+    <li>瞎想＝注意力停在亏损上；切走断电。</li>
+    <li>绝望＝交易逻辑不对，修逻辑不修心情。</li>
+    <li>下一笔必须模式内，非报复翻本。</li>
+    <li>T+1 用次日开盘/条件单；制度≠逻辑。</li>
+    <li>扛单＝门票变无底洞。</li>
+    <li>大亏四步：认/割/切/修。</li>
+    <li>一笔≠全部（分布观）。</li>
+    <li>仓位过重是绝望之源。</li>
+    <li>冷静时 T+1 与 T0 无区别。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L18）：会买的是徒弟，会卖的才是师傅？</b>（<a href="https://www.bilibili.com/video/BV1GhLh67EtA">BV1GhLh67EtA</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。案例为公开事件约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
