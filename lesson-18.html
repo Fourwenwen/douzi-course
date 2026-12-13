@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 会买的是徒弟会卖的才是师傅</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="cur" href="lesson-18.html">L18 买与卖</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L17 已讲 · <b>L18 买与卖（本课）</b> · L19 因果倒置 · L20 预期差 · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第十八课：会买的是徒弟，会卖的才是师傅？——买永远比卖重要</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L18 ｜ 模块四 认知·心智 ｜ 源自原视频《会买的是徒弟，会卖的才是师傅吗？》（4:43，<a href="https://www.bilibili.com/video/BV1GhLh67EtA">BV1GhLh67EtA</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-06</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>这句俗语是错的——买永远比卖重要。</b>卖只是开仓前逻辑内的一环；明确的预期比途中择时重要；大顶完全不能预测；鱼尾虽是最赚钱的一段，但高手选择不吃；<b>会卖，交给市场（规则）</b>。</p>
+    <p style="margin:6px 0 0">这课纠正一个流传极广的误区：把精力花在"逃顶/卖在最高点"。真相是——<b>决定收益的是买（逻辑/预期），卖只是执行</b>；钻营吃满整个行情（含鱼尾）反而危险。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 780" role="img" aria-labelledby="l18-tree-tree-title l18-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l18-tree-tree-title">L18 买与卖知识树</title>
+    <desc id="l18-tree-tree-desc">买与卖关系的完整层级：买比卖重要、卖是逻辑一环、大顶不可测、鱼尾悖论、会卖交给市场，含三条关联。</desc>
+    <defs>
+      <marker id="l18-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 132 333 C 216 333 216 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 132 333 C 216 333 216 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 400 201 C 480 201 480 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 400 201 C 480 201 480 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 400 201 C 480 201 480 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 132 333 C 216 333 216 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 132 333 C 216 333 216 465 300 465" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 465 C 478 465 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 465 C 478 465 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 132 333 C 216 333 216 597 300 597" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 404 597 C 482 597 482 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 597 C 482 597 482 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 597 C 482 597 482 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 466 69 470 201 400 201" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l18-tree-arr)"/>
+    <path d="M 396 465 C 466 465 474 590 404 590" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l18-tree-arr)"/>
+    <path d="M 396 333 C 466 333 474 604 404 604" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l18-tree-arr)"/>
+    <rect x="560" y="8" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">巴菲特可口可乐</text>
+    <rect x="560" y="52" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">收益来自买对</text>
+    <rect x="560" y="96" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">卖只是执行</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">买&gt;卖</text>
+    <rect x="560" y="140" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">卖点买前定好</text>
+    <rect x="560" y="184" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">明确预期&gt;择时</text>
+    <rect x="560" y="228" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">X条款</text>
+    <rect x="300" y="184" width="100" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">卖=逻辑一环</text>
+    <rect x="560" y="272" width="124" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">整体大顶不能预测</text>
+    <rect x="560" y="316" width="120" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">逃顶=预测不可测</text>
+    <rect x="560" y="360" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">接受卖不到最高</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">大顶不可测</text>
+    <rect x="560" y="404" width="128" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">鱼尾最赚钱(加速)</text>
+    <rect x="560" y="448" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">反转风险极高</text>
+    <rect x="560" y="492" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">高手选择不吃</text>
+    <rect x="300" y="448" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="470" font-size="13" font-weight="600" fill="#1a202c">鱼尾悖论</text>
+    <rect x="560" y="536" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">不主观逃顶</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">规则/信号卖</text>
+    <rect x="560" y="624" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">研究买规则卖</text>
+    <rect x="300" y="580" width="104" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="602" font-size="13" font-weight="600" fill="#1a202c">会卖交给市场</text>
+    <rect x="24" y="303" width="108" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="329" font-size="15" font-weight="600" fill="#1a202c">L18 买与卖</text>
+    <text x="38" y="349" font-size="11" fill="#4a5568">买永远比卖重要</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="396" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="396" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="452" r="8" fill="#2b6cb0"/>
+    <text x="392" y="456" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="400" cy="584" r="8" fill="#2b6cb0"/>
+    <text x="400" y="588" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="676" x2="1014" y2="676" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="692" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="692" font-size="12" fill="#4a5568">① 买决定收益，卖是买的逻辑的执行</text>
+    <text x="86" y="714" font-size="12" fill="#4a5568">② 不吃鱼尾=把卖交给规则而非贪最后一段</text>
+    <text x="86" y="736" font-size="12" fill="#4a5568">③ 大顶不可测所以卖交给市场/规则</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>俗语的反面：买永远比卖重要</h2>
+  <p>豆子开场就反驳："会买的是徒弟，会卖的才是师傅"——<b>他认为买永远是比卖重要的</b>。例子：<b>巴菲特买可口可乐</b>——核心是"买对了优秀公司＋牛市大行情"，而不是"卖得巧"。在牛市、大行情、优秀公司面前，买入的逻辑决定了绝大部分收益，卖出只是收尾。</p>
+  <p><b>我的解读</b>：收益的来源是"买对了什么"（L04 赚钱效应/认知差），不是"卖在哪个点"。把精力投在逃顶，是把次要变量当主要变量——方向错了。</p>
+
+  <h2><span class="tag p1">二</span>卖只是开仓前逻辑内的一环</h2>
+  <p>豆子的关键句：<b>"卖其实反而只是开仓之前逻辑内的一环。"</b>意思是：卖点在你买入之前就已经由逻辑决定了（预期兑现/证伪的条件），不是临场去"择时卖"。这与 L11"不固定数字、固定逻辑"、L03 的 X 条款一致——<b>卖是买的逻辑的一部分，不是独立技能</b>。</p>
+  <p>所以"会卖"不是师傅级绝技，而是"买的时候就想清楚什么时候卖"的自然结果。<b>明确预期 &gt; 途中择时</b>：有了明确预期，卖点自动浮现；没有预期，再会择时也是瞎卖。</p>
+
+  <h2><span class="tag p2">三</span>大顶完全不能预测</h2>
+  <p>豆子断言：<b>"我认为整体大顶是完全不能预测的。"</b>哪怕你"本来就已经预测到了"某些信号，也无法精确逃顶。试图卖在最高点＝试图预测不可预测之物。</p>
+  <p><b>我的衔接</b>：这和 L05"技术面是影子不是因果"、L07"人为定义概念不是客观存在"同源——顶是事后概念，事前不可知。接受"卖不到最高点"是成熟的一部分（L13）。</p>
+
+  <h2><span class="tag p2">四</span>鱼尾悖论：最赚钱的一段，高手却不吃</h2>
+  <p>反直觉的一点：<b>"实际上鱼尾是最赚钱的一段"</b>——行情末段往往加速上涨（鱼尾很多时候是加速行情）。但豆子身边的高手<b>"仍然选择不吃"</b>鱼尾。</p>
+  <p>为什么？因为鱼尾的加速伴随<b>极高的反转风险</b>（L02 盈亏同源：超额赚钱效应→超额亏钱效应）。吃鱼尾＝为了最后一段利润承担整段回吐的风险。<b>高手放弃鱼尾，是放弃"吃满整个行情"的执念</b>——"不是说你应该去钻营怎样去吃满整个行情"。</p>
+  <div class="formula">鱼尾取舍（示意）：
+主升段 +60%（风险可控）＋鱼尾 +20%（加速但反转概率高）
+吃满：+80% 但可能回吐 −40% → 净 +40% 且心态崩
+不吃鱼尾：+60% 锁定，回撤小 → 净 +60% 且可复制
+<b>放弃鱼尾＝用少赚换确定性与可复制性</b></div>
+
+  <h2><span class="tag p2">五</span>会卖，交给市场（规则）</h2>
+  <p>收尾句：<b>"会卖交给市场。"</b>即不靠主观逃顶，而是把卖出交给<b>规则/市场信号</b>（预期兑现/证伪、转弱、条件单，L03/L11/L17）。"我完全没去想怎么做到（逃顶）这个事情"——把精力放在研究买/逻辑，卖交给规则。</p>
+  <p><b>我的总结</b>：买靠研究（逻辑/预期/对手盘），卖靠规则（内生出场/条件单/交给市场）。<b>研究买、规则卖</b>——这才是"师傅"的真正含义，而非"逃顶绝技"。</p>
+
+  <h2><span class="tag p2">六</span>落地：精力分配与卖点规则</h2>
+  <ol>
+    <li><b>精力 80% 放在买</b>：研究逻辑/预期/对手盘/赚钱效应（L04/L12）。</li>
+    <li><b>卖点在买前定好</b>：写进 X 条款（兑现/证伪条件），不临场择时。</li>
+    <li><b>不吃鱼尾</b>：主升段兑现后空仓/切换，不钻营吃满。</li>
+    <li><b>卖交给规则/市场</b>：条件单/转弱信号/次日开盘执行，不预测顶。</li>
+  </ol>
+
+  <h2><span class="tag p4">七</span>可视化件：鱼尾取舍模拟器</h2>
+  <p class="small">对比"吃满含鱼尾"与"不吃鱼尾"的净结果与可复制性。</p>
+  <div class="demo">
+    <h4>鱼尾取舍模拟器</h4>
+    <div class="btns" id="btns">
+      <button data-k="a">吃满（含鱼尾）</button>
+      <button data-k="b">不吃鱼尾</button>
+    </div>
+    <div class="out" id="out">👆 点一个策略，看净结果与代价。</div>
+  </div>
+  <script>
+    var V={
+      a:'<b>吃满</b>：主升 +60% ＋鱼尾 +20% = +80%，但鱼尾反转回吐 −40% → 净 <b>+40%</b>，且心态崩、不可复制。<br>代价：为最后 20% 承担整段回吐风险（盈亏同源）。',
+      b:'<b>不吃鱼尾</b>：主升 +60% 锁定，回撤小 → 净 <b>+60%</b>，可复制、心态稳。<br><b>放弃鱼尾＝用少赚换确定性与可复制性</b>——高手的选择。'
+    };
+    var b=document.querySelectorAll('#btns button');
+    b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');document.getElementById('out').innerHTML=V[x.getAttribute('data-k')];});});
+  </script>
+
+  <h2><span class="tag p4">八</span>真实案例：买对 vs 逃顶</h2>
+  <p class="small">公开人物/事件（约数）。</p>
+  <div class="card"><b>巴菲特可口可乐：买对＋长持，不逃顶</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：1988 年买入可口可乐并长期持有，收益主要来自"买对优秀公司＋长期成长"，而非择时卖出；期间多次大回撤也不逃顶。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：买永远比卖重要；卖交给逻辑/时间，不预测顶。</p></div>
+  <div class="card"><b>高手不吃鱼尾：放弃加速段</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：豆子身边交易高手在主升段兑现后空仓/切换，不参与末段加速（鱼尾），避开随后急跌。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：鱼尾最赚钱但风险最高；放弃吃满＝换确定性。</p></div>
+  <div class="card"><b>逃顶执念者：坐过山车</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：试图卖在最高点的交易者，常因"等更高"而错过卖点，最终回吐大部分利润（2015/2021 顶部追高者）。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：大顶不可预测；钻营吃满反而回吐。</p></div>
+
+  <h2><span class="tag p3">九</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L18 · 卡 1："会买徒弟会卖师傅"对吗？<span class="hint">点击翻面</span></div>
+    <div class="back">错。<b>买永远比卖重要</b>；卖只是开仓前逻辑内的一环。收益来自买对（逻辑/预期），卖是执行。→ 追问：我的精力花在研究买还是逃顶？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L18 · 卡 2：鱼尾为什么高手不吃？<span class="hint">点击翻面</span></div>
+    <div class="back">鱼尾是最赚钱的加速段，但反转风险极高（盈亏同源）；吃鱼尾＝为最后一段承担整段回吐。放弃鱼尾＝换确定性与可复制性。→ 追问：我上次是不是为了鱼尾回吐了主升？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L18 · 卡 3："会卖交给市场"什么意思？<span class="hint">点击翻面</span></div>
+    <div class="back">不主观逃顶（大顶不可预测），把卖出交给规则/市场信号（兑现/证伪/转弱/条件单）。研究买、规则卖。→ 追问：我的卖点写在买前的 X 条款里了吗？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我过去一年的精力，多少花在研究买、多少花在逃顶？比例合理吗？</li>
+      <li>我有没有为了吃鱼尾而回吐主升的经历？代价是多少？</li>
+      <li>我的卖点是在买前定好的，还是临场拍脑袋？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">十</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L18」，重点考你："为什么买比卖重要？"、"鱼尾悖论？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：朋友主升段已赚 60%，说"再等等，鱼尾加速还能赚 20%，我要卖在最高点"。用本课分析。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">大顶不可预测；鱼尾加速伴随高反转风险，吃鱼尾可能回吐主升；应主升兑现后空仓/切换，卖交给规则。评分点：识别买>卖、大顶不可测、鱼尾风险、放弃吃满、规则卖。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写下你的"精力分配"（研究买占比）＋买前 X 条款（卖点）＋"不吃鱼尾"承诺。</p>
+  </div>
+
+  <h2><span class="tag p3">十一</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>精力审计</b>：统计过去一周研究买 vs 盯盘逃顶的时间比。</li>
+    <li><b>鱼尾复盘</b>：找一次为吃鱼尾回吐主升的经历，算代价。</li>
+    <li><b>X 条款</b>：给当前持仓补买前卖点规则（兑现/证伪/转弱）。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 买和卖哪个重要？
+    <details><summary>答案</summary><div class="ans">买永远比卖重要；卖只是开仓前逻辑内的一环。</div></details></div>
+  <div class="q">Q2. 卖点何时定？
+    <details><summary>答案</summary><div class="ans">买前由逻辑定好（X 条款），不临场择时。</div></details></div>
+  <div class="q">Q3. 大顶能预测吗？
+    <details><summary>答案</summary><div class="ans">完全不能；逃顶=预测不可预测之物。</div></details></div>
+  <div class="q">Q4. 鱼尾的特点？
+    <details><summary>答案</summary><div class="ans">最赚钱的加速段，但反转风险极高。</div></details></div>
+  <div class="q">Q5. 高手为什么不吃鱼尾？
+    <details><summary>答案</summary><div class="ans">为最后一段承担整段回吐不值；放弃吃满换确定性与可复制性。</div></details></div>
+  <div class="q">Q6. "会卖交给市场"含义？
+    <details><summary>答案</summary><div class="ans">不主观逃顶，卖交给规则/市场信号（兑现/证伪/转弱/条件单）。</div></details></div>
+  <div class="q">Q7. 明确预期 vs 途中择时？
+    <details><summary>答案</summary><div class="ans">明确预期更重要；有预期卖点自动浮现，无预期择时是瞎卖。</div></details></div>
+  <div class="q">Q8. 精力应怎么分配？
+    <details><summary>答案</summary><div class="ans">大部分研究买（逻辑/预期/对手盘），卖靠规则；不钻营吃满。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>买永远比卖重要。</li>
+    <li>卖是开仓前逻辑内的一环。</li>
+    <li>明确预期＞途中择时。</li>
+    <li>大顶完全不能预测。</li>
+    <li>鱼尾最赚钱但高手不吃。</li>
+    <li>不钻营吃满整个行情。</li>
+    <li>会卖交给市场/规则。</li>
+    <li>研究买、规则卖。</li>
+    <li>放弃鱼尾＝换确定性。</li>
+    <li>巴菲特买可口可乐=买对而非卖巧。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L19）：因果倒置——你比想象中更顽固</b>（<a href="https://www.bilibili.com/video/BV1q2pfzvEuz">BV1q2pfzvEuz</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。数值为教学模拟；案例为公开人物/事件约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
