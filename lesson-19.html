@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 因果倒置</title>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:#1a202c;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13px;padding:3px 10px;border-radius:999px;background:#2d3748}
+.nav a:hover{background:#4a5568}
+.nav a.cur{background:#c05621;color:#fff;font-weight:600}
+.nav a.home{background:#2b6cb0}
+.nav .sp{color:#718096;font-size:12px;margin:0 4px}
+</style>
+</head>
+<body style="margin:0;background:#f7fafc">
+<nav class="nav"><a class="home" href="index.html">目录主页</a><a class="" href="lesson-01.html">L01 本金保护</a><a class="" href="lesson-02.html">L02 盈亏同源</a><a class="" href="lesson-03.html">L03 交易模式</a><a class="" href="lesson-04.html">L04 看什么</a><a class="" href="lesson-05.html">L05 技术分析</a><a class="" href="lesson-06.html">L06 交易纪律</a><a class="" href="lesson-07.html">L07 切换原理</a><a class="" href="lesson-08.html">L08 成长</a><a class="" href="lesson-09.html">L09 实操学习</a><a class="" href="lesson-10.html">L10 随手单</a><a class="" href="lesson-11.html">L11 止盈止损</a><a class="" href="lesson-12.html">L12 赚钱效应</a><a class="" href="lesson-13.html">L13 模式成熟</a><a class="" href="lesson-14.html">L14 交易启蒙</a><a class="" href="lesson-15.html">L15 交易者状态</a><a class="" href="lesson-16.html">L16 小资金做大</a><a class="" href="lesson-17.html">L17 大亏应对</a><a class="" href="lesson-18.html">L18 买与卖</a><a class="cur" href="lesson-19.html">L19 因果倒置</a><span class="sp">点击跳转复看</span></nav>
+<style>
+  :root{--ink:#1a202c;--sub:#4a5568;--line:#e2e8f0;--bg:#f7fafc;--accent:#c05621;--accent2:#2b6cb0;--good:#276749;--warn:#9b2c2c;--card:#fff}
+  *{box-sizing:border-box}
+  .doc{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);padding:28px 20px 60px;line-height:1.8;max-width:980px;margin:0 auto}
+  .doc h1{font-size:26px;margin:0 0 4px}
+  .doc h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h3{font-size:16px;margin:20px 0 8px;color:var(--accent2)}
+  .doc p{margin:8px 0}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .goal{background:#fffaf0;border-color:#fbd38d}
+  .warn{background:#fff5f5;border-color:#feb2b2}
+  .good{background:#f0fff4;border-color:#9ae6b4}
+  .note{background:#ebf8ff;border-color:#90cdf4}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf2f7;font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#edf2f7;color:var(--sub);margin-right:4px}
+  .p1{background:#feebc8;color:#7b341e}.p2{background:#bee3f8;color:#2a4365}.p3{background:#c6f6d5;color:#22543d}.p4{background:#fed7e2;color:#702459}
+  a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+  .formula{background:#1a202c;color:#f7fafc;border-radius:8px;padding:12px 16px;font-family:"SF Mono",Menlo,monospace;font-size:13px;margin:10px 0;overflow-x:auto;line-height:1.9}
+  .formula b{color:#f6ad55}
+  .q{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+  .ans{color:var(--good);font-size:13px;margin-top:4px}
+  .next{margin-top:24px;padding:14px 18px;border:1px dashed var(--accent);border-radius:10px;background:#fffaf0;font-size:14px}
+  .small{font-size:12.5px;color:var(--sub)}
+  details{margin:8px 0}summary{cursor:pointer;color:var(--accent2);font-size:13.5px}
+  .cheat{columns:2;column-gap:24px}.cheat li{margin:6px 0;break-inside:avoid}
+  ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+  .demo{background:#1a202c;border-radius:12px;padding:18px 20px;color:#f7fafc;margin:14px 0}
+  .demo h4{margin:0 0 10px;font-size:15px;color:#f6ad55}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .demo button{border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;background:#2d3748;color:#e2e8f0;font-family:inherit}
+  .demo button:hover{background:#4a5568}
+  .demo button.on{background:#c05621;color:#fff}
+  .demo .out{margin-top:12px;background:#2d3748;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;min-height:66px}
+  .demo .out b{color:#f6ad55}
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+  .flash .front{font-weight:600}
+  .flash .back{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--good)}
+  .flash.open .back{display:block}
+  .flash .hint{font-size:11.5px;color:var(--sub);float:right;font-weight:400}
+  @media(max-width:640px){.cheat{columns:1}}
+</style>
+
+<div class="doc">
+  <div class="card" style="padding:10px 14px;margin:0 0 14px">
+    <b>课程目录</b>　<span class="small">L01–L18 已讲 · <b>L19 因果倒置（本课）</b> · L20 预期差 · L21 幸存者偏差 · L22 实盘大赛 · L23 知识付费 · L24 不依赖AI · L25 量化与人</span><br>
+    <span class="small">导航口令：「目录」看全表 ｜「下一课」推进 ｜「重讲 Lxx」换方式重讲 ｜「我讲给你听 Lxx」＝费曼关卡 ｜ 直接提问＝答疑</span><br>
+    <span class="small">总览入口：<a href="trees.html">知识树</a> ｜ <a href="cases.html">真实案例</a>（每课正文内也有各自的知识树与真实案例）</span>
+  </div>
+
+  <h1>第十九课：因果倒置——你比想象中更顽固</h1>
+  <div class="meta">《豆子悟道 · 股票系统学习课》L19 ｜ 模块四 认知·心智 ｜ 源自原视频《因果倒置现象，每个人都比自己想象中更顽固》（7:00，<a href="https://www.bilibili.com/video/BV1q2pfzvEuz">BV1q2pfzvEuz</a>）｜ <b>本讲义是消化后的讲解</b>：视频全部要点已重组融入正文，配上理解与例子，不需要看视频 ｜ 2026-12-06</div>
+
+  <div class="card goal">
+    <b>这节课讲什么</b>
+    <p style="margin:6px 0 0">一句话：<b>因果倒置＝先有动作/持仓，再事后编一个"逻辑"让自己自洽。</b>正常因果是"先逻辑后买入"，倒置是"先买入后找逻辑"。一旦被持仓决定了认知，人就产生执念、鲜明立场，不愿接受亏损、不愿否定错误——每个人都比自己想象中更顽固。</p>
+    <p style="margin:6px 0 0">这课是模块四的"心理地基"：解释为什么 L06 的纪律、L10 的制度、L17 的割肉都难执行——因为大脑会事后合理化，把"我错了"改写成"我有逻辑"。</p>
+  </div>
+
+  <h2><span class="tag p4">图</span>本课知识树（思维导图）</h2>
+  <p class="small">从左向右生长：根＝本课主张，一级分支＝主题，向右展开概念；右上角编号＝关联（见图例）。</p>
+  <div style="overflow-x:auto;margin:10px 0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 868" role="img" aria-labelledby="l19-tree-tree-title l19-tree-tree-desc" style="min-width:1024px;width:100%;height:auto;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,sans-serif">
+    <title id="l19-tree-tree-title">L19 因果倒置知识树</title>
+    <desc id="l19-tree-tree-desc">因果倒置的完整层级：现象、持仓决定认知、合理化本能、四种表现、破解四法，含三条关联。</desc>
+    <defs>
+      <marker id="l19-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <path d="M 148 377 C 224 377 224 69 300 69" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 69 C 478 69 478 25 560 25" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 69 560 69" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 478 69 478 113 560 113" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 377 C 224 377 224 201 300 201" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 404 201 C 482 201 482 157 560 157" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 201 560 201" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 404 201 C 482 201 482 245 560 245" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 377 C 224 377 224 333 300 333" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 333 C 478 333 478 289 560 289" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 333 560 333" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 333 C 478 333 478 377 560 377" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 377 C 224 377 224 487 300 487" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 487 C 478 487 478 421 560 421" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 487 C 478 487 478 465 560 465" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 487 C 478 487 478 509 560 509" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 487 C 478 487 478 553 560 553" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 148 377 C 224 377 224 663 300 663" fill="none" stroke="#b9c3d0" stroke-width="1.6"/>
+    <path d="M 396 663 C 478 663 478 597 560 597" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 663 C 478 663 478 641 560 641" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 663 C 478 663 478 685 560 685" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 663 C 478 663 478 729 560 729" fill="none" stroke="#c3ccd8" stroke-width="1.3"/>
+    <path d="M 396 69 C 466 69 474 194 404 194" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l19-tree-arr)"/>
+    <path d="M 396 333 C 466 333 466 656 396 656" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l19-tree-arr)"/>
+    <path d="M 404 208 C 474 208 466 670 396 670" fill="none" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#l19-tree-arr)"/>
+    <rect x="560" y="8" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="30" font-size="12" font-weight="600" fill="#1a202c">先买入/追高</text>
+    <rect x="560" y="52" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="74" font-size="12" font-weight="600" fill="#1a202c">事后编看多逻辑</text>
+    <rect x="560" y="96" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="118" font-size="12" font-weight="600" fill="#1a202c">逻辑=辩护词</text>
+    <rect x="300" y="52" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="74" font-size="13" font-weight="600" fill="#1a202c">现象</text>
+    <rect x="560" y="140" width="108" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="162" font-size="12" font-weight="600" fill="#1a202c">执念/鲜明立场</text>
+    <rect x="560" y="184" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="206" font-size="12" font-weight="600" fill="#1a202c">只收利好拒利空</text>
+    <rect x="560" y="228" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="250" font-size="12" font-weight="600" fill="#1a202c">不愿认错</text>
+    <rect x="300" y="184" width="104" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="206" font-size="13" font-weight="600" fill="#1a202c">持仓决定认知</text>
+    <rect x="560" y="272" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="294" font-size="12" font-weight="600" fill="#1a202c">生存所需能力</text>
+    <rect x="560" y="316" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="338" font-size="12" font-weight="600" fill="#1a202c">人人比想象顽固</text>
+    <rect x="560" y="360" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="382" font-size="12" font-weight="600" fill="#1a202c">争论只强化印象</text>
+    <rect x="300" y="316" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="338" font-size="13" font-weight="600" fill="#1a202c">合理化本能</text>
+    <rect x="560" y="404" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="426" font-size="12" font-weight="600" fill="#1a202c">追高找利好</text>
+    <rect x="560" y="448" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="470" font-size="12" font-weight="600" fill="#1a202c">扛单编会回来</text>
+    <rect x="560" y="492" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="514" font-size="12" font-weight="600" fill="#1a202c">只收集佐证</text>
+    <rect x="560" y="536" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="558" font-size="12" font-weight="600" fill="#1a202c">否定止损复盘</text>
+    <rect x="300" y="470" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="492" font-size="13" font-weight="600" fill="#1a202c">四种表现</text>
+    <rect x="560" y="580" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="602" font-size="12" font-weight="600" fill="#1a202c">逻辑前置</text>
+    <rect x="560" y="624" width="100" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="646" font-size="12" font-weight="600" fill="#1a202c">空仓恢复客观</text>
+    <rect x="560" y="668" width="96" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="690" font-size="12" font-weight="600" fill="#1a202c">证伪复盘</text>
+    <rect x="560" y="712" width="112" height="34" rx="8" fill="#ffffff" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="573" y="734" font-size="12" font-weight="600" fill="#1a202c">承认本能靠制度</text>
+    <rect x="300" y="646" width="96" height="34" rx="8" fill="#ffffff" stroke="#1a202c" stroke-width="1.2"/>
+    <text x="313" y="668" font-size="13" font-weight="600" fill="#1a202c">破解四法</text>
+    <rect x="24" y="347" width="124" height="60" rx="8" fill="rgba(192,86,33,0.08)" stroke="#c05621" stroke-width="1.4"/>
+    <text x="38" y="373" font-size="15" font-weight="600" fill="#1a202c">L19 因果倒置</text>
+    <text x="38" y="393" font-size="11" fill="#4a5568">先动作后编逻辑</text>
+    <circle cx="392" cy="56" r="8" fill="#2b6cb0"/>
+    <text x="392" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">1</text>
+    <circle cx="400" cy="188" r="8" fill="#2b6cb0"/>
+    <text x="400" y="192" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">2</text>
+    <circle cx="392" cy="320" r="8" fill="#2b6cb0"/>
+    <text x="392" y="324" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">3</text>
+    <circle cx="392" cy="474" r="8" fill="#2b6cb0"/>
+    <text x="392" y="478" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">4</text>
+    <circle cx="392" cy="650" r="8" fill="#2b6cb0"/>
+    <text x="392" y="654" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5</text>
+    <line x1="10" y1="764" x2="1014" y2="764" stroke="#cbd5e0" stroke-width="1"/>
+    <text x="10" y="780" font-size="12" font-weight="600" fill="#1a202c">关联图例</text>
+    <text x="86" y="780" font-size="12" fill="#4a5568">① 倒置导致持仓绑架认知</text>
+    <text x="86" y="802" font-size="12" fill="#4a5568">② 本能难靠意志改，靠制度破解</text>
+    <text x="86" y="824" font-size="12" fill="#4a5568">③ 空仓切断绑架是破解关键</text>
+  </svg>
+  </div>
+
+  <h2><span class="tag p1">一</span>现象：先动作，后编逻辑</h2>
+  <p>豆子观察到一个"很多人都没意识到"的现象：很多人觉得自己遵循正常因果（先有看多逻辑→才买入），但实际是<b>倒过来的</b>——<b>先无意识买入/追高</b>，事后被问"你的买入逻辑是什么"时，才<b>临时编一个看多逻辑</b>，然后"觉得自己逻辑自洽了"。</p>
+  <p>例子：看到直线拉升→手痒追高（动作在先）→买完被套→开始找"利好/主力意图/长期价值"佐证（逻辑在后）。<b>逻辑不是买入的原因，是买入的辩护词。</b></p>
+  <div class="formula">正常因果：逻辑/预期 → 买入 → 结果 → 复盘修正逻辑
+因果倒置：情绪/动作 → 买入 → 被套 → <b>事后编逻辑</b> → 执念/扛单
+区别：逻辑在动作<b>前</b>（可证伪）vs 在动作<b>后</b>（不可证伪的辩护）</div>
+
+  <h2><span class="tag p1">二</span>机制：持仓决定认知（屁股决定脑袋）</h2>
+  <p>豆子的核心句：<b>"你被你的持仓决定了认知之后"</b>——买入持仓后，认知就被持仓绑架：只看得进利好、看不进利空；产生<b>鲜明立场</b>和<b>执念</b>（"哲学里经常讲的"）；<b>不愿意接受亏损</b>、不愿否定自己的错误。</p>
+  <p>于是争论无效：人们<b>只根据大脑中已建立的那个印象</b>去论证，你否定他的错误＝否定他的持仓＝否定他自己，他必然反抗。<b>"你只有自己能影响得了你"</b>——外人叫不醒一个被持仓绑架的人。</p>
+  <p><b>我的衔接</b>：这就是 L17"绝望=逻辑不对"的心理根源，也是 L06 纪律难执行的原因——纪律要求"否定自己"，而因果倒置的大脑本能拒绝否定自己。</p>
+
+  <h2><span class="tag p2">三</span>为什么难改：合理化是生存本能</h2>
+  <p>豆子指出：事后合理化<b>"是人类生存所需要的一个能力"</b>——大脑为了减少认知失调、维持自我一致，会自动给行为编理由。这不是道德缺陷，是本能。所以<b>每个人都比自己想象中更顽固</b>。</p>
+  <p>极端印象的例子：身边有人在 A 股亏钱→大脑建立"A 股是垃圾"的极端印象→之后只收集佐证、拒绝反例。印象一旦印下，争论只会强化它（立场先行）。</p>
+  <p><b>我的解读</b>：承认"我会合理化"是破解的第一步。对抗本能不能靠意志力（L10），要靠<b>制度</b>：把逻辑写在动作前（准备阶段）、用空仓恢复客观、用复盘证伪。</p>
+
+  <h2><span class="tag p2">四</span>交易里的四种倒置表现</h2>
+  <table>
+    <thead><tr><th style="width:140px">表现</th><th>倒置链条</th><th>对应解药</th></tr></thead>
+    <tbody>
+      <tr><td>追高后找利好</td><td>追高→被套→编"长期价值"</td><td>L10 准备阶段先写逻辑</td></tr>
+      <tr><td>扛单/补仓</td><td>亏损→不愿认错→编"会回来"</td><td>L17 割+切；L01 仓位</td></tr>
+      <tr><td>只收集佐证</td><td>持仓→只看利好→立场鲜明</td><td>L17 空仓恢复客观</td></tr>
+      <tr><td>否定止损/复盘</td><td>被否定=被否定自己→反抗</td><td>L13 修逻辑不修心情</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="tag p2">五</span>破解：把因果顺序摆正</h2>
+  <ol>
+    <li><b>逻辑前置</b>：买前写逻辑/预期/卖点（L03/L10 准备阶段），买后只执行不编逻辑。</li>
+    <li><b>空仓恢复客观</b>：被持仓绑架时先平/卖（L17），空仓后认知才中立。</li>
+    <li><b>证伪复盘</b>：复盘问"我的逻辑被证伪了吗"而非"我怎么证明我对"（L08/L13）。</li>
+    <li><b>承认本能</b>：接受"我会合理化"，用制度而非意志力对抗（L10）。</li>
+  </ol>
+
+  <h2><span class="tag p4">六</span>可视化件：因果顺序检测器</h2>
+  <p class="small">选一个场景，判断是正常因果还是倒置。</p>
+  <div class="demo">
+    <h4>因果顺序检测器</h4>
+    <div class="btns" id="btns">
+      <button data-k="a">买前写好逻辑再买</button>
+      <button data-k="b">追高后找利好</button>
+      <button data-k="c">亏损后编"会回来"</button>
+      <button data-k="d">持仓后只看利好</button>
+      <button data-k="e">空仓后重新评估</button>
+    </div>
+    <div class="out" id="out">👆 点一个场景，看因果顺序与解药。</div>
+  </div>
+  <script>
+    var V={
+      a:'<b>正常因果</b>：逻辑在动作前，可证伪。保持。',
+      b:'<b>倒置</b>：动作在先、逻辑是辩护词。解药：L10 准备阶段先写逻辑，买后不编。',
+      c:'<b>倒置</b>：不愿认错→编"会回来"→扛单。解药：L17 割+切；L01 控仓位。',
+      d:'<b>倒置</b>：持仓决定认知→立场鲜明→只收集佐证。解药：L17 空仓恢复客观。',
+      e:'<b>恢复客观</b>：空仓切断持仓绑架，认知中立后再评估。正确做法。'
+    };
+    var b=document.querySelectorAll('#btns button');
+    b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');document.getElementById('out').innerHTML=V[x.getAttribute('data-k')];});});
+  </script>
+
+  <h2><span class="tag p4">七</span>真实案例：倒置的三种样本</h2>
+  <p class="small">公开现象/事件（约数）。</p>
+  <div class="card"><b>追高后找"长期价值"</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：2021 赛道顶点追高者被套后，普遍转口"长期价值投资"，把短线追高辩护成长线持有，拒绝止损。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：逻辑是买入的辩护词而非原因；因果倒置。</p></div>
+  <div class="card"><b>"A 股是垃圾"的极端印象</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：身边人亏钱→建立"A 股垃圾"印象→只收集佐证、拒绝反例；争论只会强化立场。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：印象先行、立场鲜明；你只有自己能影响自己。</p></div>
+  <div class="card"><b>扛单者的"会回来"</b>
+    <p class="small" style="margin:6px 0 0"><b>事实</b>：庄股闪崩（仁东控股）中扛单者编"会回来"拒绝割肉，14 连跌停无法出逃。</p>
+    <p class="small" style="margin:4px 0 0"><b>对应知识点</b>：不愿接受亏损→倒置→尾部代价；L17 割+切。</p></div>
+
+  <h2><span class="tag p3">八</span>复习巩固</h2>
+  <p>按 1/7/30 天各来一轮。先自己答，再点开卡片对答案。</p>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L19 · 卡 1：什么是因果倒置？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>先动作/持仓，后编逻辑</b>；逻辑是辩护词而非买入原因。正常因果是逻辑在动作前（可证伪）。→ 追问：我最近一笔的逻辑是买前写的还是买后编的？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L19 · 卡 2：为什么持仓后人变顽固？<span class="hint">点击翻面</span></div>
+    <div class="back"><b>持仓决定认知</b>→执念/鲜明立场→不愿接受亏损/否定错误；合理化是生存本能，争论只会强化印象。→ 追问：我现在持仓里有没有"只看得进利好"的票？</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('open')">
+    <div class="front">L19 · 卡 3：怎么破解倒置？<span class="hint">点击翻面</span></div>
+    <div class="back">逻辑前置（买前写）＋空仓恢复客观＋证伪复盘＋承认本能靠制度。你只有自己能影响自己。→ 追问：我的准备阶段制度执行了吗？</div>
+  </div>
+
+  <h3>悟道提问（没有标准答案，答案写进你自己的交易笔记）</h3>
+  <div class="card good">
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>我最近一次"逻辑自洽"，是买前就有还是买后编的？证据是什么？</li>
+      <li>我持仓里哪只票让我"只看得进利好"？它绑架了我的认知吗？</li>
+      <li>别人否定我的交易时，我的第一反应是反思还是反抗？这说明什么？</li>
+    </ol>
+  </div>
+
+  <h2><span class="tag p3">九</span>内化掌握（三关全过＝这课学完）</h2>
+  <div class="card warn">
+    <p style="margin:6px 0 0"><b>关卡一 · 费曼</b>：在聊天里输入「我讲给你听 L19」，重点考你："因果倒置的链条？"、"为什么争论叫不醒持仓者？"</p>
+    <p style="margin:6px 0 0"><b>关卡二 · 场景判断</b>：朋友追高被套后说"我是长期价值投资，不怕跌"。用本课判断他的因果顺序并给建议。</p>
+    <details><summary>参考判断与评分点</summary><div class="ans">倒置：追高（动作）在先，"长期价值"是事后辩护；持仓绑架认知→拒绝止损。建议：空仓/减仓恢复客观→重新评估逻辑是否买前成立→按 L17 割+切。评分点：识别倒置、持仓决定认知、合理化本能、制度解药。</div></details>
+    <p style="margin:6px 0 0"><b>关卡三 · 规则产出</b>：写下"逻辑前置"检查单（买前必填逻辑/预期/卖点）＋"被绑架时先空仓"规则＋每周证伪复盘问题。</p>
+  </div>
+
+  <h2><span class="tag p3">十</span>作业 · 自测 · 速查</h2>
+  <h4>作业（下次课前完成）</h4>
+  <ol>
+    <li><b>逻辑溯源</b>：翻最近 5 笔，标注逻辑是买前写还是买后编。</li>
+    <li><b>绑架检测</b>：列出持仓中"只看得进利好"的票，试空仓/减仓后重新评估。</li>
+    <li><b>检查单</b>：写买前必填检查单＋被绑架先空仓规则。</li>
+  </ol>
+  <h4>自测（8 题，先答再看答案）</h4>
+  <div class="q">Q1. 因果倒置的定义？
+    <details><summary>答案</summary><div class="ans">先动作/持仓后编逻辑；逻辑是辩护词而非原因。</div></details></div>
+  <div class="q">Q2. 正常因果 vs 倒置的区别？
+    <details><summary>答案</summary><div class="ans">逻辑在动作前（可证伪）vs 在动作后（不可证伪辩护）。</div></details></div>
+  <div class="q">Q3. 持仓如何影响认知？
+    <details><summary>答案</summary><div class="ans">持仓决定认知→执念/立场→只收利好、拒利空、不愿认错。</div></details></div>
+  <div class="q">Q4. 为什么争论叫不醒持仓者？
+    <details><summary>答案</summary><div class="ans">人们只按大脑已建立的印象论证；否定错误=否定自己→反抗；你只有自己能影响自己。</div></details></div>
+  <div class="q">Q5. 合理化是什么？
+    <details><summary>答案</summary><div class="ans">人类生存本能（减少认知失调），所以人人比想象中顽固。</div></details></div>
+  <div class="q">Q6. 四种倒置表现？
+    <details><summary>答案</summary><div class="ans">追高找利好/扛单编会回来/只收集佐证/否定止损复盘。</div></details></div>
+  <div class="q">Q7. 破解四法？
+    <details><summary>答案</summary><div class="ans">逻辑前置/空仓恢复客观/证伪复盘/承认本能靠制度。</div></details></div>
+  <div class="q">Q8. 本课与 L10/L17 的关系？
+    <details><summary>答案</summary><div class="ans">L10 制度对抗本能、L17 空仓切断绑架，都是对本课倒置机制的操作化解药。</div></details></div>
+
+  <div class="card good"><b>速查卡</b><ul class="cheat" style="margin:6px 0;padding-left:18px">
+    <li>因果倒置＝先动作后编逻辑。</li>
+    <li>逻辑是辩护词，不是买入原因。</li>
+    <li>持仓决定认知（屁股决定脑袋）。</li>
+    <li>执念/立场→不愿认错。</li>
+    <li>合理化是生存本能，人人顽固。</li>
+    <li>争论只强化印象；你只能影响自己。</li>
+    <li>破解：逻辑前置/空仓/证伪/制度。</li>
+    <li>买前写逻辑，买后只执行。</li>
+    <li>被绑架先空仓恢复客观。</li>
+    <li>复盘问"被证伪了吗"而非"怎么证明我对"。</li>
+  </ul></div>
+
+  <div class="next"><b>下一讲（L20）：预期差与散户行为</b>（<a href="https://www.bilibili.com/video/BV1c5tn6aEJY">BV1c5tn6aEJY</a>）。回「下一课」即跳转，或直接提问。</div>
+  <p class="small" style="margin-top:20px">投资有风险，本课为教育内容，不构成投资建议。案例为公开现象约数。疑问直接问，我换例子重讲。</p>
+</div>
+
+</body>
+</html>
